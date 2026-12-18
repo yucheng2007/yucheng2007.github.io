@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-tw"><head>
+  <meta charset="utf-8">
+  <title>JJ&#39;s Blog</title>
+
+  <!-- mobile responsive meta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description"
+    content="聽完雷蒙《超級 AI 個體》和李佳達《AI 超級大腦課》，我想談怎麼讓 Agent 接手，也想談哪些判斷還是要留給自己。">
+  
+  <meta name="author" content="JJ.Chang">
+  
+
+  
+  <meta name="theme-name" content="liva-hugo" />
+
+  <meta name="generator" content="Hugo 0.117.0">
+
+  <!-- plugins -->
+  
+  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/bootstrap/bootstrap.min.css ">
+  
+  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/slick/slick.css ">
+  
+  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/themify-icons/themify-icons.css ">
+  
+  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/venobox/venobox.css ">
+  
+
+  <!-- Main Stylesheet -->
+  
+  <link rel="stylesheet" href="https://yucheng2007.github.io/scss/style.min.css" media="screen">
+
+  <!--Favicon-->
+  <link rel="shortcut icon" href="https://yucheng2007.github.io/images/favicon.png " type="image/x-icon">
+  <link rel="icon" href="https://yucheng2007.github.io/images/favicon.png " type="image/x-icon">
+
+  
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-49V7315XN5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-49V7315XN5');
+  </script>
+</head><body>
+<!-- preloader start -->
+<div class="preloader">
+  
+</div>
+<!-- preloader end -->
+<!-- navigation -->
+<header class="navigation">
+  <div class="container">
+    
+    <nav class="navbar navbar-expand-lg navbar-white bg-transparent border-bottom pl-0">
+      <a class="navbar-brand" href="https://yucheng2007.github.io">
+        <span class="text-body">JJ's Blog</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation">
+        <i class="ti-menu"></i>
+      </button>
+
+      <div class="collapse navbar-collapse text-center" id="navigation">
+        
+        <div style="flex: 1;"></div>
+
+        <ul class="navbar-nav">
+           
+          
+          <li class="nav-item"> 
+            <a class="nav-link" href="https://yucheng2007.github.io/blog/">Blog</a>
+          </li>
+          
+           
+          
+          <li class="nav-item"> 
+            <a class="nav-link" href="https://yucheng2007.github.io/about/">About</a>
+          </li>
+          
+          
+        </ul>
+
+        
+        <!-- search -->
+        <div class="search pl-lg-4">
+          <button id="searchOpen" class="search-btn"><i class="ti-search"></i></button>
+          <div class="search-wrapper">
+            <form action="https://yucheng2007.github.io//search" class="h-100">
+              <input class="search-box px-4" id="search-query" name="s" type="search" placeholder="Type & Hit Enter...">
+            </form>
+            <button id="searchClose" class="search-close"><i class="ti-close text-dark"></i></button>
+          </div>
+        </div>
+        
+
+        
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- /navigation -->
+
+<section class="section-sm">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <h2>哪些事交給 AI，哪些事還是要自己想？｜《超級 AI 個體》×《AI 超級大腦課》體驗心得</h2>
+        <div class="mb-3 post-meta">
+          <span>By JJ.Chang</span>
+          
+          <span class="border-bottom border-primary px-2 mx-1"></span>
+          <span>2026-12-18</span>
+          
+          <span class="border-bottom border-primary px-2 mx-1"></span>
+          
+          <a href="/categories/%e5%bf%83%e6%83%85%e7%ad%86%e8%a8%98" class="text-primary">心情筆記</a>
+          
+        </div>
+        
+        <img src="https://yucheng2007.github.io/images/post/ai-agent-course-reflections/cover.jpg" class="img-fluid w-100 mb-4" alt="哪些事交給 AI，哪些事還是要自己想？｜《超級 AI 個體》×《AI 超級大腦課》體驗心得">
+        
+        <hr class="my-4" style="border-color: lightgray; border-width: 2px; border-style: solid; font-weight: bold;">
+        <div class="content mb-5">
+          <p>之前寫 <a href="https://yucheng2007.github.io/blog/b158_%E8%B4%8F%E5%9C%A8%E9%82%8F%E8%BC%AF%E6%80%9D%E8%80%83%E5%8A%9B/">B158《贏在邏輯思考力》</a> 那篇心得，我從 Notion 交代一次，Agent 就接著做圖、校稿、跑建置、給我看預覽，最後把文章發到 Hugo。</p>
+<p>以前這些事情得自己在幾個地方切來切去，這次能把時間花在看稿和改想法，確實有種「原來我真的只要出一張嘴」的感覺。</p>
+<p>不過，文章上線是一回事。如果做到一半換了對話，下一個 Agent 知不知道做到哪？就算它跟我說「完成了」，我又要看什麼才知道它做對了？</p>
+<p>剛好最近聽了雷蒙和李佳達兩場 AI 體驗課，兩堂都在講 AI，但我帶走的是兩件不太一樣的事。</p>
+<h3 id="-雷蒙超級-ai-個體我想交出去的是整條工作">▍ 雷蒙《超級 AI 個體》：我想交出去的是整條工作</h3>
+<p><img src="/images/post/ai-agent-course-reflections/02.jpg" alt="雷蒙體驗課截圖｜Dario Amodei 與課堂投影片的 80% 提法"></p>
+<p>雷蒙在課上引用了 Dario Amodei 對 AI 自動化的看法，投影片上提到「80% 的數位工作自動化」。</p>
+<p>我有共鳴的不是那個精確比例，那也不是我這次測出來的數字，而是 B158 讓我看到，AI 不只是幫我寫一段話，它已經可以接住中間好幾個原本要自己做的步驟。</p>
+<p>另一張用「數位物種」形容 AI。我比較有感的講法是：把它當成一個能一起做事的同事。</p>
+<p>叫它「幫我發一篇」很簡單，但真的交給同事，我也會講清楚哪一版是定稿、圖在哪裡、做到哪一步要先給我看。</p>
+<p><img src="/images/post/ai-agent-course-reflections/03.jpg" alt="讓 Agent 接手前，先建立三個信任機制｜雷蒙《超級 AI 個體》體驗課截圖"></p>
+<p>所以雷蒙講的三件事，我覺得很實際：先讓它知道你是誰、平常怎麼做；給它這件事需要的工具和權限；最後自己也要當個好主管，看過成果、講清楚哪裡不對。</p>
+<p>像部落格，能建置、能給預覽，跟能不能上正式站，是不同的事。</p>
+<h3 id="-換了-ai我的工作方法能不能一起搬">▍ 換了 AI，我的工作方法能不能一起搬？</h3>
+<p><img src="/images/post/ai-agent-course-reflections/04.jpg" alt="Claude Code 與 Codex 共用核心規則｜雷蒙《超級 AI 個體》體驗課截圖"></p>
+<p>如果只能挑一張圖來講雷蒙這堂課，我會挑這張。</p>
+<p>每換一個 AI，我不想再教一次我是誰、文章怎麼寫、什麼事情要先問我。我想換的是工具，不是把已經磨好的工作方法也丟掉。</p>
+<p>他的做法是把共通規則集中在一份 <code>CORE_RULES.md</code>。Claude Code 從 <code>CLAUDE.md</code> 找到這份規則，Codex 從 <code>AGENTS.md</code> 找過去；寫作、製圖這些個別流程則拆成 Skills，需要時再載入。</p>
+<p>我現在也在用私人 GitHub 測這個方向：把規則和 Skills 放在同一個地方，再看 GPT、Claude Code、Codex 或其他 Agent，能不能用各自支援的方式讀到同一版。</p>
+<p>但能讀到檔案，還不等於換一個 Agent 就能接手。Skill 記的是「這類工作怎麼做」，工作紀錄記的是「這一篇做到哪裡」。</p>
+<p>GitHub 可以是規則的共用來源，不代表各平台會自動同步，也不會把登入、工具權限或這一篇的進度一起搬走。這正是我接下來想用同一件小任務驗證的地方。</p>
+<h3 id="-李佳達ai-超級大腦課先問清楚我到底在解哪一題">▍ 李佳達《AI 超級大腦課》：先問清楚，我到底在解哪一題？</h3>
+<p>上完這堂，我才發現李佳達是<a href="https://www.books.com.tw/products/0010920072">《全球人才搶著學！密涅瓦的思考習慣訓練》</a>的合著者。之前聽過他介紹這本書，書也在我的清單上，只是我還沒讀。</p>
+<p>這次再聽他講 AI，才把兩件事連起來。以我聽到的內容來說，雷蒙在 Agent 怎麼做事這塊講得更深入；李佳達那堂反而是教我怎麼拆問題、想後果，AI 是拿來練這套方法的。</p>
+<p><img src="/images/post/ai-agent-course-reflections/05.jpg" alt="李佳達體驗課截圖｜先分清楚限制和真正要解的問題"></p>
+<p>我會把這個問法放回自己的 Blog：如果預覽和提交的版本不一致，真正的問題不是「怎麼趕快發布」，而是「我現在看到的是不是這次要發的版本？」</p>
+<p>沒看過就不能發，是規則；拿不到正確的預覽，是可以處理的問題。這兩件事如果沒分清楚，AI 做得再快，也可能只是很快地解錯題。</p>
+<p><img src="/images/post/ai-agent-course-reflections/06.jpg" alt="李佳達體驗課截圖｜用決策樹分開選擇、情境和後果"></p>
+<p>決策樹那張也讓我有感。先分清楚哪一步是我能選的、哪些狀況我控制不了，再看各自會有什麼後果。</p>
+<p>用在發文上，如果提交和預覽對得上，但我還沒看過，就停在「可以審」；如果版本對不上，就先找到同版預覽；如果連工作紀錄都沒有，先說哪裡缺證據，不要又重做一遍。</p>
+<p>這是我想測的交接情境，還不是測試結果。</p>
+<p><img src="/images/post/ai-agent-course-reflections/07.jpg" alt="李佳達體驗課直播截圖｜Harvey AI 資源分配練習"></p>
+<p>課上的 Harvey AI 案例也在練同一件事：資源有限，要拉新客、讓現有客戶用得更深，還是投資研發？</p>
+<p>我覺得有意思的不是 AI 幫我挑了哪一個，而是我能不能講清楚，為什麼另外兩個先不做，以及什麼條件一變，我會改選。這才是我從這堂帶走、也能用在其他地方的東西。</p>
+<h3 id="-後記我想把時間留給什麼">▍ 後記：我想把時間留給什麼？</h3>
+<p><img src="/images/post/ai-agent-course-reflections/08.jpg" alt="雷蒙體驗課截圖｜Tim Ferriss：放大優勢，把能交接的事交出去"></p>
+<p>這張圖讓我想到以前讀過的<a href="https://yucheng2007.github.io/blog/readingnotes_083/">《一週工作四小時》</a>。Tim Ferriss 那時談的是怎麼捨掉不必要的事、把能委派的工作交出去。</p>
+<p>放到今天，我自己的想法是：把時間留給自己擅長、能做出差異的事；重複的工作可以交給 Agent，真有我不懂的地方，就找懂的人一起做。</p>
+<p>像寫 Blog，我最想花時間的是想清楚自己到底要講什麼，還有這篇讀起來像不像我。做圖、跑建置、準備預覽，都可以有人幫我接住。</p>
+<p>最後按不按發布，我還是會自己看一眼。省下來的時間，我想拿來把文章寫好。</p>
+
+        </div>
+
+        
+        <div id="disqus_thread"></div>
+<script type="application/javascript">
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "https-yucheng2007-github-io" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+>
+
+<script>
+  var indexURL = "https://yucheng2007.github.io/index.json"
+</script>
+
+<!-- JS Plugins -->
+
+<script src="https://yucheng2007.github.io/plugins/jQuery/jquery.min.js"></script>
+
+<script src="https://yucheng2007.github.io/plugins/bootstrap/bootstrap.min.js"></script>
+
+<script src="https://yucheng2007.github.io/plugins/slick/slick.min.js"></script>
+
+<script src="https://yucheng2007.github.io/plugins/venobox/venobox.min.js"></script>
+
+<script src="https://yucheng2007.github.io/plugins/search/fuse.min.js"></script>
+
+<script src="https://yucheng2007.github.io/plugins/search/mark.js"></script>
+
+<script src="https://yucheng2007.github.io/plugins/search/search.js"></script>
+
+<!-- Main Script -->
+
+<script src="https://yucheng2007.github.io/js/script.min.js"></script>
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.2.1/js.cookie.min.js"></script>
+<div id="js-cookie-box" class="cookie-box cookie-box-hide">
+  This site uses cookies. By continuing to use this website, you agree to their use. <span id="js-cookie-button"
+    class="btn btn-sm btn-primary ml-2">I Accept</span>
+</div>
+<script>
+  (function ($) {
+    const cookieBox = document.getElementById('js-cookie-box');
+    const cookieButton = document.getElementById('js-cookie-button');
+    if (!Cookies.get('cookie-box')) {
+      cookieBox.classList.remove('cookie-box-hide');
+      cookieButton.onclick = function () {
+        Cookies.set('cookie-box', true, {
+          expires:  2 
+    });
+    cookieBox.classList.add('cookie-box-hide');
+  };
+		}
+	}) (jQuery);
+</script>
+
+
+<style>
+  .cookie-box {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    text-align: center;
+    z-index: 9999;
+    padding: 1rem 2rem;
+    background: rgb(71, 71, 71);
+    transition: all .75s cubic-bezier(.19, 1, .22, 1);
+    color: #fdfdfd;
+  }
+
+  .cookie-box-hide {
+    display: none;
+  }
+</style>
+</body>
+
+</html>
