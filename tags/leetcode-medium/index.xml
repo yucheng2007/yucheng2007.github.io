@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
-    <title>LeetCode-Medium on JJ&#39;s Blog</title>
+    <title>歷史標籤・leetcode-medium｜JJ’s Blog</title>
     <link>https://yucheng2007.github.io/tags/leetcode-medium/</link>
-    <description>Recent content in LeetCode-Medium on JJ&#39;s Blog</description>
+    <description>歷史標籤・leetcode-medium</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-tw</language>
-    <lastBuildDate>Thu, 11 Jan 2024 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/tags/leetcode-medium/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Thu, 11 Jan 2024 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/tags/leetcode-medium/index.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>LeetCode #3 Longest Substring Without Repeating Characters</title>
       <link>https://yucheng2007.github.io/blog/leetcode_003/</link>
@@ -27,5 +27,5 @@ Given a string s, find the length of the longest substring without repeating cha
 You are given two non-empty linked lists representing two non-negative integers.</description>
     </item>
     
-  </channel>
+    </channel>
 </rss>

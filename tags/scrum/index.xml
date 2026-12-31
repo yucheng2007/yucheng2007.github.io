@@ -1,14 +1,14 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
-    <title>Scrum on JJ&#39;s Blog</title>
+    <title>歷史標籤・scrum｜JJ’s Blog</title>
     <link>https://yucheng2007.github.io/tags/scrum/</link>
-    <description>Recent content in Scrum on JJ&#39;s Blog</description>
+    <description>歷史標籤・scrum</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-tw</language>
-    <lastBuildDate>Sat, 09 Apr 2022 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/tags/scrum/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Sat, 09 Apr 2022 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/tags/scrum/index.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>告別瀑布，擁抱Scrum：解析微軟與Adobe如何在30天內開發出新軟體</title>
+      <title>告別瀑布，擁抱 Scrum：解析微軟與Adobe如何在30天內開發出新軟體</title>
       <link>https://yucheng2007.github.io/blog/b024_%E5%91%8A%E5%88%A5%E7%80%91%E5%B8%83%E6%93%81%E6%8A%B1-scrum/</link>
       <pubDate>Sat, 09 Apr 2022 07:00:00 +0800</pubDate>
       
@@ -19,5 +19,5 @@ Adobe當年在開發Premier Pro CS3升級到CS4時，也遇到耗費需多的人
 關於在講述Scrum時，我們常聽到的每日站立會議(Daily Standup Meeting)、故事(User Story)、衝刺(Sprint) 及 衝刺回顧(Sprint Retrospective) 等事件，以及Scrum的各角色與權責，如產品負責人、Scrum Master、開發團隊等，在本書附錄有詳盡的解釋，也可以搭配看先前分享的另一本書《SCRUM：用一半的時間做兩倍的事》，會更有心得，這也是Jeff Sutherland的另一本著作。</description>
     </item>
     
-  </channel>
+    </channel>
 </rss>

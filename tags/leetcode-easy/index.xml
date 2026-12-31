@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
-    <title>LeetCode-Easy on JJ&#39;s Blog</title>
+    <title>歷史標籤・leetcode-easy｜JJ’s Blog</title>
     <link>https://yucheng2007.github.io/tags/leetcode-easy/</link>
-    <description>Recent content in LeetCode-Easy on JJ&#39;s Blog</description>
+    <description>歷史標籤・leetcode-easy</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-tw</language>
-    <lastBuildDate>Fri, 13 Oct 2023 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/tags/leetcode-easy/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 13 Oct 2023 07:00:00 +0800</lastBuildDate><atom:link href="https://yucheng2007.github.io/tags/leetcode-easy/index.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>LeetCode #1 Two Sum</title>
       <link>https://yucheng2007.github.io/blog/leetcode_001/</link>
@@ -17,5 +17,5 @@
 Given an array of integers nums and an integer target, return the indices of the two numbers such that they add up to target.</description>
     </item>
     
-  </channel>
+    </channel>
 </rss>

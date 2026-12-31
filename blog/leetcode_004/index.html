@@ -1,128 +1,67 @@
-<!DOCTYPE html>
-<html lang="zh-tw"><head>
-  <meta charset="utf-8">
-  <title>JJ&#39;s Blog</title>
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdfcf9">
 
-  <!-- mobile responsive meta -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description"
-    content="Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays. The overall run time complexity should be O(log (m&#43;n)).">
-  
-  <meta name="author" content="JJ.Chang">
-  
+<meta name="generator" content="Hugo 0.117.0">
 
-  
-  <meta name="theme-name" content="liva-hugo" />
 
-  <meta name="generator" content="Hugo 0.117.0">
+<title>LeetCode #4 Median of Two Sorted Arrays｜JJ’s Blog</title>
+<link rel="canonical" href="https://yucheng2007.github.io/blog/leetcode_004/">
+<meta name="description" content="Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays. The overall run time complexity should be O(log (m&#43;n)).">
+<meta property="og:site_name" content="JJ’s Blog"><meta property="og:title" content="LeetCode #4 Median of Two Sorted Arrays">
+<meta property="og:description" content="Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays. The overall run time complexity should be O(log (m&#43;n))."><meta property="og:url" content="https://yucheng2007.github.io/blog/leetcode_004/">
+<meta property="og:image" content="https://yucheng2007.github.io/images/author.png">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="JJ’s Blog" href="/index.xml">
+<link rel="icon" href="/jj/mark.svg"><link rel="stylesheet" href="/jj/style.css">
+<link rel="stylesheet" href="/jj/code.min.e4f92ed8fe4e6c2912600908f257b86b4f6da2d60615272329f759be3b088a20.css">
+<script defer src="/jj/code.d9457367e54e290b783c3f161f2611cda7f2524fb83035d0e0db26f88e81a676.js"></script>
+<script defer src="/jj/site.js"></script>
+<script defer src="/jj/ga.js"></script>
+</head>
+<body data-section="blog" data-kind="page">
+<a class="skip" href="#main">直接看內容</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" lang="en" href="/" aria-label="JJ’s Blog 首頁"><img src="/jj/mark.svg" width="43" height="40" alt="">JJ’s Blog</a>
+<nav aria-label="主選單">
+<a href="/">首頁</a>
+<a href="/books/">閱讀書櫃</a>
+<a href="/blog/" aria-current="page">全部文章</a>
+<a href="/about/">關於 JJ</a>
+</nav>
+<div class="quick"><a class="searchBtn" href="/search/" data-search aria-label="搜尋文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.3 5.3"/>
 
-  <!-- plugins -->
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/bootstrap/bootstrap.min.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/slick/slick.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/themify-icons/themify-icons.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/venobox/venobox.css ">
-  
+</svg>
+<span>搜尋文章</span><kbd>/</kbd></a><a class="iconbtn" href="/saved/" aria-label="我的收藏"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-  <!-- Main Stylesheet -->
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/scss/style.min.css" media="screen">
+</svg>
+<i hidden></i></a></div>
+</div><div id="progress"></div></header>
 
-  <!--Favicon-->
-  <link rel="shortcut icon" href="https://yucheng2007.github.io/images/favicon.png " type="image/x-icon">
-  <link rel="icon" href="https://yucheng2007.github.io/images/favicon.png " type="image/x-icon">
+<main id="main">
 
-  
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-49V7315XN5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+<div class="wrap story"><article><div class="bread"><a data-return href="/blog/">返回文章列表</a><span> / </span><a class="category" href="/categories/leetcode/">LeetCode</a></div>
+<h1>LeetCode #4 Median of Two Sorted Arrays</h1>
+<div class="storyMeta"><div class="byline"><time datetime="2024-07-31">2024.07.31</time><span>10 分鐘</span>
+</div><div class="storyTools"><button data-font="-1" aria-label="縮小文字">A−</button><button data-font="1" aria-label="放大文字">A+</button><button class="save iconbtn" type="button" data-save="/blog/leetcode_004/" aria-pressed="false" aria-label="收藏 LeetCode #4 Median of Two Sorted Arrays" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-    gtag('config', 'G-49V7315XN5');
-  </script>
-</head><body>
-<!-- preloader start -->
-<div class="preloader">
-  
-</div>
-<!-- preloader end -->
-<!-- navigation -->
-<header class="navigation">
-  <div class="container">
-    
-    <nav class="navbar navbar-expand-lg navbar-white bg-transparent border-bottom pl-0">
-      <a class="navbar-brand" href="https://yucheng2007.github.io">
-        <span class="text-body">JJ's Blog</span>
-      </a>
+</svg>
+</button>
+<button data-copy aria-label="複製文章網址"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
 
-      <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation">
-        <i class="ti-menu"></i>
-      </button>
+</svg>
+</button></div></div>
+<p class="intro">Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays. The overall run time complexity should be O(log (m&#43;n)).</p>
+<details class="mobileToc" hidden><summary>本文目錄</summary><nav></nav></details>
 
-      <div class="collapse navbar-collapse text-center" id="navigation">
-        
-        <div style="flex: 1;"></div>
-
-        <ul class="navbar-nav">
-           
-          
-          <li class="nav-item"> 
-            <a class="nav-link" href="https://yucheng2007.github.io/blog/">Blog</a>
-          </li>
-          
-           
-          
-          <li class="nav-item"> 
-            <a class="nav-link" href="https://yucheng2007.github.io/about/">About</a>
-          </li>
-          
-          
-        </ul>
-
-        
-        <!-- search -->
-        <div class="search pl-lg-4">
-          <button id="searchOpen" class="search-btn"><i class="ti-search"></i></button>
-          <div class="search-wrapper">
-            <form action="https://yucheng2007.github.io//search" class="h-100">
-              <input class="search-box px-4" id="search-query" name="s" type="search" placeholder="Type & Hit Enter...">
-            </form>
-            <button id="searchClose" class="search-close"><i class="ti-close text-dark"></i></button>
-          </div>
-        </div>
-        
-
-        
-      </div>
-    </nav>
-  </div>
-</header>
-<!-- /navigation -->
-
-<section class="section-sm">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-10 mx-auto">
-        <h2>LeetCode #4 Median of Two Sorted Arrays</h2>
-        <div class="mb-3 post-meta">
-          <span>By JJ.Chang</span>
-          
-          <span class="border-bottom border-primary px-2 mx-1"></span>
-          <span>2024-07-31</span>
-          
-          <span class="border-bottom border-primary px-2 mx-1"></span>
-          
-          <a href="/categories/leetcode" class="text-primary">Leet code</a>
-          
-        </div>
-        
-        <hr class="my-4" style="border-color: lightgray; border-width: 2px; border-style: solid; font-weight: bold;">
-        <div class="content mb-5">
-          <h4 id="1-題目problem-statement">1. 題目（Problem Statement）</h4>
+<section class="prose"><h4 id="1-題目problem-statement">1. 題目（Problem Statement）</h4>
 <ul>
 <li>
 <p><strong>英文</strong>：</p>
@@ -138,14 +77,34 @@
 <p>解決這個問題的最佳方法是使用<strong>二分搜尋法</strong>來合併兩個陣列，同時保持整體運行時間複雜度為 <strong>O(log (m+n))</strong>。用一種方法來分割兩個陣列，使得左邊部分的元素總數等於右邊部分的元素總數。</p>
 <p>但要達到時間複雜度為 O(log (m+n))確實很不容易。我自己是用一種簡單的方法，將兩個陣列合併並排序，然後根據合併後的陣列來計算中位數。這種方法的運行時間複雜度為 O((m+n) log (m+n))，雖然不符合最佳要求，但其邏輯簡單易於實現。(放棄思考XDDD)</p>
 <h4 id="3-範例example">3. 範例（Example）</h4>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#309;font-weight:bold">Example 1</span>:<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span><span style="color:#bbb">    </span><span style="color:#309;font-weight:bold">Input</span>:<span style="color:#bbb"> </span>nums1 = [1,3], nums2 = [2]<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span><span style="color:#bbb">    </span><span style="color:#309;font-weight:bold">Output</span>:<span style="color:#bbb"> </span><span style="color:#f60">2.00000</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span><span style="color:#bbb"></span><span style="color:#0cf;font-weight:bold">---</span><span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span><span style="color:#bbb"></span><span style="color:#309;font-weight:bold">Example 2</span>:<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span><span style="color:#bbb">    </span><span style="color:#309;font-weight:bold">Input</span>:<span style="color:#bbb"> </span>nums1 = [1,2], nums2 = [3,4]<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7</span><span><span style="color:#bbb">    </span><span style="color:#309;font-weight:bold">Output</span>:<span style="color:#bbb"> </span><span style="color:#f60">2.50000</span><span style="color:#bbb">
-</span></span></span></code></pre></div><h4 id="4-限制條件constraints">4. 限制條件（Constraints）</h4>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="YAML">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製YAML程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="ln">1</span><span class="cl"><span class="nt">Example 1</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="w">    </span><span class="nt">Input</span><span class="p">:</span><span class="w"> </span><span class="l">nums1 = [1,3], nums2 = [2]</span><span class="w">
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="w">    </span><span class="nt">Output</span><span class="p">:</span><span class="w"> </span><span class="m">2.00000</span><span class="w">
+</span></span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="w"></span><span class="nn">---</span><span class="w">
+</span></span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="w"></span><span class="nt">Example 2</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="w">    </span><span class="nt">Input</span><span class="p">:</span><span class="w"> </span><span class="l">nums1 = [1,2], nums2 = [3,4]</span><span class="w">
+</span></span></span><span class="line"><span class="ln">7</span><span class="cl"><span class="w">    </span><span class="nt">Output</span><span class="p">:</span><span class="w"> </span><span class="m">2.50000</span></span></span></code></pre></div></figure><h4 id="4-限制條件constraints">4. 限制條件（Constraints）</h4>
 <ul>
 <li>nums1.length == m</li>
 <li>nums2.length == n</li>
@@ -155,26 +114,46 @@
 <li>10^6 &lt;= nums1[i], nums2[i] &lt;= 10^6</li>
 </ul>
 <h4 id="5-c-解法c-solution">5. C# 解法（C# Solution）</h4>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#069;font-weight:bold">using</span> <span style="color:#0cf;font-weight:bold">System</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#069;font-weight:bold">using</span> <span style="color:#0cf;font-weight:bold">System.Linq</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span><span style="color:#069;font-weight:bold">namespace</span> <span style="color:#0cf;font-weight:bold">LeetCode</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>    <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">class</span> <span style="color:#0a8;font-weight:bold">Solution</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>    {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>        <span style="color:#069;font-weight:bold">public</span> <span style="color:#078;font-weight:bold">double</span> FindMedianSortedArrays(<span style="color:#078;font-weight:bold">int</span>[] nums1, <span style="color:#078;font-weight:bold">int</span>[] nums2)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>            <span style="color:#078;font-weight:bold">var</span> mergedArray = nums1.Concat(nums2).ToArray();
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>            Array.Sort(mergedArray);
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>            <span style="color:#078;font-weight:bold">var</span> length = mergedArray.Length;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>            <span style="color:#069;font-weight:bold">if</span> (length % <span style="color:#f60">2</span> == <span style="color:#f60">0</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>                <span style="color:#069;font-weight:bold">return</span> (mergedArray[length / <span style="color:#f60">2</span> - <span style="color:#f60">1</span>] + mergedArray[length / <span style="color:#f60">2</span>]) / <span style="color:#f60">2.0</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>            <span style="color:#069;font-weight:bold">else</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>                <span style="color:#069;font-weight:bold">return</span> mergedArray[length / <span style="color:#f60">2</span>];
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>    }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>}
-</span></span></code></pre></div><h4 id="6-c-程式碼說明c-code-explanation">6. C# 程式碼說明（C# Code Explanation）</h4>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="C#">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製C#程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-csharp" data-lang="csharp"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="k">using</span> <span class="nn">System</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="k">using</span> <span class="nn">System.Linq</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="k">namespace</span> <span class="nn">LeetCode</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">    <span class="k">public</span> <span class="k">class</span> <span class="nc">Solution</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">        <span class="k">public</span> <span class="kt">double</span> <span class="n">FindMedianSortedArrays</span><span class="p">(</span><span class="kt">int</span><span class="p">[]</span> <span class="n">nums1</span><span class="p">,</span> <span class="kt">int</span><span class="p">[]</span> <span class="n">nums2</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">            <span class="kt">var</span> <span class="n">mergedArray</span> <span class="p">=</span> <span class="n">nums1</span><span class="p">.</span><span class="n">Concat</span><span class="p">(</span><span class="n">nums2</span><span class="p">).</span><span class="n">ToArray</span><span class="p">();</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">            <span class="n">Array</span><span class="p">.</span><span class="n">Sort</span><span class="p">(</span><span class="n">mergedArray</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">            <span class="kt">var</span> <span class="n">length</span> <span class="p">=</span> <span class="n">mergedArray</span><span class="p">.</span><span class="n">Length</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl">            <span class="k">if</span> <span class="p">(</span><span class="n">length</span> <span class="p">%</span> <span class="m">2</span> <span class="p">==</span> <span class="m">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">                <span class="k">return</span> <span class="p">(</span><span class="n">mergedArray</span><span class="p">[</span><span class="n">length</span> <span class="p">/</span> <span class="m">2</span> <span class="p">-</span> <span class="m">1</span><span class="p">]</span> <span class="p">+</span> <span class="n">mergedArray</span><span class="p">[</span><span class="n">length</span> <span class="p">/</span> <span class="m">2</span><span class="p">])</span> <span class="p">/</span> <span class="m">2.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">            <span class="k">else</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl">                <span class="k">return</span> <span class="n">mergedArray</span><span class="p">[</span><span class="n">length</span> <span class="p">/</span> <span class="m">2</span><span class="p">];</span>
+</span></span><span class="line"><span class="ln">17</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">18</span><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="ln">19</span><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure><h4 id="6-c-程式碼說明c-code-explanation">6. C# 程式碼說明（C# Code Explanation）</h4>
 <p>這段程式碼的主要步驟如下：</p>
 <ol>
 <li>
@@ -192,55 +171,95 @@
 </li>
 </ol>
 <h4 id="7-c-單元測試c-unit-tests">7. C# 單元測試（C# Unit Tests）</h4>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#069;font-weight:bold">using</span> <span style="color:#0cf;font-weight:bold">System</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span><span style="color:#069;font-weight:bold">using</span> <span style="color:#0cf;font-weight:bold">Microsoft.VisualStudio.TestTools.UnitTesting</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span><span style="color:#069;font-weight:bold">namespace</span> <span style="color:#0cf;font-weight:bold">LeetCode.Tests</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span><span style="color:#309">    [TestClass]</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>    <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">class</span> <span style="color:#0a8;font-weight:bold">SolutionTests</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>    {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span><span style="color:#309">        [TestMethod]</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>        <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">void</span> TestCase1()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>            <span style="color:#078;font-weight:bold">var</span> solution = <span style="color:#069;font-weight:bold">new</span> Solution();
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>            <span style="color:#078;font-weight:bold">int</span>[] nums1 = {<span style="color:#f60">1</span>, <span style="color:#f60">3</span>};
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>            <span style="color:#078;font-weight:bold">int</span>[] nums2 = {<span style="color:#f60">2</span>};
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>            <span style="color:#078;font-weight:bold">double</span> result = solution.FindMedianSortedArrays(nums1, nums2);
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>            Assert.AreEqual(<span style="color:#f60">2.0</span>, result);
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span><span style="color:#309">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span><span style="color:#309">        [TestMethod]</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>        <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">void</span> TestCase2()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>            <span style="color:#078;font-weight:bold">var</span> solution = <span style="color:#069;font-weight:bold">new</span> Solution();
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>            <span style="color:#078;font-weight:bold">int</span>[] nums1 = {<span style="color:#f60">1</span>, <span style="color:#f60">2</span>};
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>            <span style="color:#078;font-weight:bold">int</span>[] nums2 = {<span style="color:#f60">3</span>, <span style="color:#f60">4</span>};
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>            <span style="color:#078;font-weight:bold">double</span> result = solution.FindMedianSortedArrays(nums1, nums2);
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>            Assert.AreEqual(<span style="color:#f60">2.5</span>, result);
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span><span style="color:#309">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span><span style="color:#309">        [TestMethod]</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span>        <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">void</span> TestCase3()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32</span><span>            <span style="color:#078;font-weight:bold">var</span> solution = <span style="color:#069;font-weight:bold">new</span> Solution();
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33</span><span>            <span style="color:#078;font-weight:bold">int</span>[] nums1 = {<span style="color:#f60">0</span>, <span style="color:#f60">0</span>};
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34</span><span>            <span style="color:#078;font-weight:bold">int</span>[] nums2 = {<span style="color:#f60">0</span>, <span style="color:#f60">0</span>};
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35</span><span>            <span style="color:#078;font-weight:bold">double</span> result = solution.FindMedianSortedArrays(nums1, nums2);
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span>            Assert.AreEqual(<span style="color:#f60">0.0</span>, result);
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38</span><span>    }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">39</span><span>}
-</span></span></code></pre></div><h4 id="8-python-解法python-solution">8. Python 解法（Python Solution）</h4>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#069;font-weight:bold">class</span> <span style="color:#0a8;font-weight:bold">Solution</span>:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>    <span style="color:#069;font-weight:bold">def</span> <span style="color:#c0f">findMedianSortedArrays</span>(self, nums1: List[<span style="color:#366">int</span>], nums2: List[<span style="color:#366">int</span>]) <span style="color:#555">-&gt;</span> <span style="color:#366">float</span>:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>        merged_array <span style="color:#555">=</span> <span style="color:#366">sorted</span>(nums1 <span style="color:#555">+</span> nums2)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>        length <span style="color:#555">=</span> <span style="color:#366">len</span>(merged_array)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>        <span style="color:#069;font-weight:bold">if</span> length <span style="color:#555">%</span> <span style="color:#f60">2</span> <span style="color:#555">==</span> <span style="color:#f60">0</span>:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span>            <span style="color:#069;font-weight:bold">return</span> (merged_array[length <span style="color:#555">//</span> <span style="color:#f60">2</span> <span style="color:#555">-</span> <span style="color:#f60">1</span>] <span style="color:#555">+</span> merged_array[length <span style="color:#555">//</span> <span style="color:#f60">2</span>]) <span style="color:#555">/</span> <span style="color:#f60">2.0</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7</span><span>        <span style="color:#069;font-weight:bold">else</span>:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8</span><span>            <span style="color:#069;font-weight:bold">return</span> merged_array[length <span style="color:#555">//</span> <span style="color:#f60">2</span>]
-</span></span></code></pre></div><h4 id="9-python-程式碼說明python-code-explanation">9. Python 程式碼說明（Python Code Explanation）</h4>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="C#">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製C#程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-csharp" data-lang="csharp"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="k">using</span> <span class="nn">System</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="k">using</span> <span class="nn">Microsoft.VisualStudio.TestTools.UnitTesting</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="k">namespace</span> <span class="nn">LeetCode.Tests</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="na">    [TestClass]</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">    <span class="k">public</span> <span class="k">class</span> <span class="nc">SolutionTests</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="na">        [TestMethod]</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">        <span class="k">public</span> <span class="k">void</span> <span class="n">TestCase1</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">            <span class="kt">var</span> <span class="n">solution</span> <span class="p">=</span> <span class="k">new</span> <span class="n">Solution</span><span class="p">();</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl">            <span class="kt">int</span><span class="p">[]</span> <span class="n">nums1</span> <span class="p">=</span> <span class="p">{</span><span class="m">1</span><span class="p">,</span> <span class="m">3</span><span class="p">};</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">            <span class="kt">int</span><span class="p">[]</span> <span class="n">nums2</span> <span class="p">=</span> <span class="p">{</span><span class="m">2</span><span class="p">};</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">            <span class="kt">double</span> <span class="n">result</span> <span class="p">=</span> <span class="n">solution</span><span class="p">.</span><span class="n">FindMedianSortedArrays</span><span class="p">(</span><span class="n">nums1</span><span class="p">,</span> <span class="n">nums2</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl">            <span class="n">Assert</span><span class="p">.</span><span class="n">AreEqual</span><span class="p">(</span><span class="m">2.0</span><span class="p">,</span> <span class="n">result</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln">17</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">18</span><span class="cl"><span class="na">
+</span></span></span><span class="line"><span class="ln">19</span><span class="cl"><span class="na">        [TestMethod]</span>
+</span></span><span class="line"><span class="ln">20</span><span class="cl">        <span class="k">public</span> <span class="k">void</span> <span class="n">TestCase2</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">21</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">22</span><span class="cl">            <span class="kt">var</span> <span class="n">solution</span> <span class="p">=</span> <span class="k">new</span> <span class="n">Solution</span><span class="p">();</span>
+</span></span><span class="line"><span class="ln">23</span><span class="cl">            <span class="kt">int</span><span class="p">[]</span> <span class="n">nums1</span> <span class="p">=</span> <span class="p">{</span><span class="m">1</span><span class="p">,</span> <span class="m">2</span><span class="p">};</span>
+</span></span><span class="line"><span class="ln">24</span><span class="cl">            <span class="kt">int</span><span class="p">[]</span> <span class="n">nums2</span> <span class="p">=</span> <span class="p">{</span><span class="m">3</span><span class="p">,</span> <span class="m">4</span><span class="p">};</span>
+</span></span><span class="line"><span class="ln">25</span><span class="cl">            <span class="kt">double</span> <span class="n">result</span> <span class="p">=</span> <span class="n">solution</span><span class="p">.</span><span class="n">FindMedianSortedArrays</span><span class="p">(</span><span class="n">nums1</span><span class="p">,</span> <span class="n">nums2</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln">26</span><span class="cl">            <span class="n">Assert</span><span class="p">.</span><span class="n">AreEqual</span><span class="p">(</span><span class="m">2.5</span><span class="p">,</span> <span class="n">result</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln">27</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">28</span><span class="cl"><span class="na">
+</span></span></span><span class="line"><span class="ln">29</span><span class="cl"><span class="na">        [TestMethod]</span>
+</span></span><span class="line"><span class="ln">30</span><span class="cl">        <span class="k">public</span> <span class="k">void</span> <span class="n">TestCase3</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">31</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">32</span><span class="cl">            <span class="kt">var</span> <span class="n">solution</span> <span class="p">=</span> <span class="k">new</span> <span class="n">Solution</span><span class="p">();</span>
+</span></span><span class="line"><span class="ln">33</span><span class="cl">            <span class="kt">int</span><span class="p">[]</span> <span class="n">nums1</span> <span class="p">=</span> <span class="p">{</span><span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">};</span>
+</span></span><span class="line"><span class="ln">34</span><span class="cl">            <span class="kt">int</span><span class="p">[]</span> <span class="n">nums2</span> <span class="p">=</span> <span class="p">{</span><span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">};</span>
+</span></span><span class="line"><span class="ln">35</span><span class="cl">            <span class="kt">double</span> <span class="n">result</span> <span class="p">=</span> <span class="n">solution</span><span class="p">.</span><span class="n">FindMedianSortedArrays</span><span class="p">(</span><span class="n">nums1</span><span class="p">,</span> <span class="n">nums2</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln">36</span><span class="cl">            <span class="n">Assert</span><span class="p">.</span><span class="n">AreEqual</span><span class="p">(</span><span class="m">0.0</span><span class="p">,</span> <span class="n">result</span><span class="p">);</span>
+</span></span><span class="line"><span class="ln">37</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">38</span><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="ln">39</span><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure><h4 id="8-python-解法python-solution">8. Python 解法（Python Solution）</h4>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="Python">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製Python程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">class</span> <span class="nc">Solution</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">    <span class="k">def</span> <span class="nf">findMedianSortedArrays</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nums1</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">nums2</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln">3</span><span class="cl">        <span class="n">merged_array</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">nums1</span> <span class="o">+</span> <span class="n">nums2</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">4</span><span class="cl">        <span class="n">length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">merged_array</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">5</span><span class="cl">        <span class="k">if</span> <span class="n">length</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln">6</span><span class="cl">            <span class="k">return</span> <span class="p">(</span><span class="n">merged_array</span><span class="p">[</span><span class="n">length</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">merged_array</span><span class="p">[</span><span class="n">length</span> <span class="o">//</span> <span class="mi">2</span><span class="p">])</span> <span class="o">/</span> <span class="mf">2.0</span>
+</span></span><span class="line"><span class="ln">7</span><span class="cl">        <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln">8</span><span class="cl">            <span class="k">return</span> <span class="n">merged_array</span><span class="p">[</span><span class="n">length</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span></span></span></code></pre></div></figure><h4 id="9-python-程式碼說明python-code-explanation">9. Python 程式碼說明（Python Code Explanation）</h4>
 <p>這段 Python 程式碼的主要步驟如下：</p>
 <ol>
 <li>
@@ -258,33 +277,53 @@
 </li>
 </ol>
 <h4 id="10-python-單元測試python-unit-tests">10. Python 單元測試（Python Unit Tests）</h4>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#069;font-weight:bold">import</span> <span style="color:#0cf;font-weight:bold">unittest</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#069;font-weight:bold">class</span> <span style="color:#0a8;font-weight:bold">TestSolution</span>(unittest<span style="color:#555">.</span>TestCase):
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>    <span style="color:#069;font-weight:bold">def</span> <span style="color:#c0f">test_case_1</span>(self):
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>        solution <span style="color:#555">=</span> Solution()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>        nums1 <span style="color:#555">=</span> [<span style="color:#f60">1</span>, <span style="color:#f60">3</span>]
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>        nums2 <span style="color:#555">=</span> [<span style="color:#f60">2</span>]
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>        result <span style="color:#555">=</span> solution<span style="color:#555">.</span>findMedianSortedArrays(nums1, nums2)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>        self<span style="color:#555">.</span>assertEqual(result, <span style="color:#f60">2.0</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>    <span style="color:#069;font-weight:bold">def</span> <span style="color:#c0f">test_case_2</span>(self):
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>        solution <span style="color:#555">=</span> Solution()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>        nums1 <span style="color:#555">=</span> [<span style="color:#f60">1</span>, <span style="color:#f60">2</span>]
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>        nums2 <span style="color:#555">=</span> [<span style="color:#f60">3</span>, <span style="color:#f60">4</span>]
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>        result <span style="color:#555">=</span> solution<span style="color:#555">.</span>findMedianSortedArrays(nums1, nums2)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>        self<span style="color:#555">.</span>assertEqual(result, <span style="color:#f60">2.5</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>    <span style="color:#069;font-weight:bold">def</span> <span style="color:#c0f">test_case_3</span>(self):
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>        solution <span style="color:#555">=</span> Solution()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>        nums1 <span style="color:#555">=</span> [<span style="color:#f60">0</span>, <span style="color:#f60">0</span>]
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>        nums2 <span style="color:#555">=</span> [<span style="color:#f60">0</span>, <span style="color:#f60">0</span>]
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>        result <span style="color:#555">=</span> solution<span style="color:#555">.</span>findMedianSortedArrays(nums1, nums2)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>        self<span style="color:#555">.</span>assertEqual(result, <span style="color:#f60">0.0</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span><span style="color:#069;font-weight:bold">if</span> __name__ <span style="color:#555">==</span> <span style="color:#c30">&#39;__main__&#39;</span>:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>    unittest<span style="color:#555">.</span>main()
-</span></span></code></pre></div><h4 id="11-總結summary">11. 總結（Summary）</h4>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="Python">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製Python程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="kn">import</span> <span class="nn">unittest</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="k">class</span> <span class="nc">TestSolution</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">    <span class="k">def</span> <span class="nf">test_case_1</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">        <span class="n">solution</span> <span class="o">=</span> <span class="n">Solution</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">        <span class="n">nums1</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">        <span class="n">nums2</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">        <span class="n">result</span> <span class="o">=</span> <span class="n">solution</span><span class="o">.</span><span class="n">findMedianSortedArrays</span><span class="p">(</span><span class="n">nums1</span><span class="p">,</span> <span class="n">nums2</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">
+</span></span><span class="line"><span class="ln">11</span><span class="cl">    <span class="k">def</span> <span class="nf">test_case_2</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">        <span class="n">solution</span> <span class="o">=</span> <span class="n">Solution</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl">        <span class="n">nums1</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">        <span class="n">nums2</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">        <span class="n">result</span> <span class="o">=</span> <span class="n">solution</span><span class="o">.</span><span class="n">findMedianSortedArrays</span><span class="p">(</span><span class="n">nums1</span><span class="p">,</span> <span class="n">nums2</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">17</span><span class="cl">
+</span></span><span class="line"><span class="ln">18</span><span class="cl">    <span class="k">def</span> <span class="nf">test_case_3</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span></span><span class="line"><span class="ln">19</span><span class="cl">        <span class="n">solution</span> <span class="o">=</span> <span class="n">Solution</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">20</span><span class="cl">        <span class="n">nums1</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+</span></span><span class="line"><span class="ln">21</span><span class="cl">        <span class="n">nums2</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+</span></span><span class="line"><span class="ln">22</span><span class="cl">        <span class="n">result</span> <span class="o">=</span> <span class="n">solution</span><span class="o">.</span><span class="n">findMedianSortedArrays</span><span class="p">(</span><span class="n">nums1</span><span class="p">,</span> <span class="n">nums2</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">23</span><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">24</span><span class="cl">
+</span></span><span class="line"><span class="ln">25</span><span class="cl"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln">26</span><span class="cl">    <span class="n">unittest</span><span class="o">.</span><span class="n">main</span><span class="p">()</span></span></span></code></pre></div></figure><h4 id="11-總結summary">11. 總結（Summary）</h4>
 <p>這道題目要求我們在兩個已排序陣列中找到中位數。我們使用了將兩個陣列合併並排序的方法，然後根據合併後的陣列來計算中位數。這種方法簡單直接，但運行時間複雜度為 O((m+n) log (m+n))，在數據量較小的情況下仍然是可行的解決方案。</p>
 <p><strong>時間複雜度</strong>：O((m+n) log (m+n))</p>
 <p><strong>空間複雜度</strong>：O(m+n)</p>
@@ -293,55 +332,75 @@
 <p><strong>時間複雜度</strong>：O(log (m+n))</p>
 <p><strong>空間複雜度</strong>：O(1)</p>
 <p>有參考一下大師們的寫法，需要花點時間理解，也放上來給大家參考啦Q_Q</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#069;font-weight:bold">using</span> <span style="color:#0cf;font-weight:bold">System</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#069;font-weight:bold">namespace</span> <span style="color:#0cf;font-weight:bold">LeetCode</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>    <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">class</span> <span style="color:#0a8;font-weight:bold">Solution</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>    {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>        <span style="color:#069;font-weight:bold">public</span> <span style="color:#078;font-weight:bold">double</span> FindMedianSortedArrays(<span style="color:#078;font-weight:bold">int</span>[] nums1, <span style="color:#078;font-weight:bold">int</span>[] nums2)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>            <span style="color:#078;font-weight:bold">int</span> m = nums1.Length;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>            <span style="color:#078;font-weight:bold">int</span> n = nums2.Length;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>            <span style="color:#069;font-weight:bold">if</span> (m &gt; n)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>            {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>                <span style="color:#078;font-weight:bold">int</span>[] temp = nums1; nums1 = nums2; nums2 = temp;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>                <span style="color:#078;font-weight:bold">int</span> tmp = m; m = n; n = tmp;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>            }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>            <span style="color:#078;font-weight:bold">int</span> imin = <span style="color:#f60">0</span>, imax = m, halfLen = (m + n + <span style="color:#f60">1</span>) / <span style="color:#f60">2</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>            <span style="color:#069;font-weight:bold">while</span> (imin &lt;= imax)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>            {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>                <span style="color:#078;font-weight:bold">int</span> i = (imin + imax) / <span style="color:#f60">2</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>                <span style="color:#078;font-weight:bold">int</span> j = halfLen - i;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>                <span style="color:#069;font-weight:bold">if</span> (i &lt; m &amp;&amp; nums2[j-<span style="color:#f60">1</span>] &gt; nums1[i])
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>                {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>                    imin = i + <span style="color:#f60">1</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>                }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>                <span style="color:#069;font-weight:bold">else</span> <span style="color:#069;font-weight:bold">if</span> (i &gt; <span style="color:#f60">0</span> &amp;&amp; nums1[i-<span style="color:#f60">1</span>] &gt; nums2[j])
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>                {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span>                    imax = i - <span style="color:#f60">1</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span>                }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span>                <span style="color:#069;font-weight:bold">else</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span>                {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31</span><span>                    <span style="color:#078;font-weight:bold">int</span> maxOfLeft;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32</span><span>                    <span style="color:#069;font-weight:bold">if</span> (i == <span style="color:#f60">0</span>) { maxOfLeft = nums2[j-<span style="color:#f60">1</span>]; }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33</span><span>                    <span style="color:#069;font-weight:bold">else</span> <span style="color:#069;font-weight:bold">if</span> (j == <span style="color:#f60">0</span>) { maxOfLeft = nums1[i-<span style="color:#f60">1</span>]; }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34</span><span>                    <span style="color:#069;font-weight:bold">else</span> { maxOfLeft = Math.Max(nums1[i-<span style="color:#f60">1</span>], nums2[j-<span style="color:#f60">1</span>]); }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35</span><span>                    <span style="color:#069;font-weight:bold">if</span> ((m + n) % <span style="color:#f60">2</span> == <span style="color:#f60">1</span>) { <span style="color:#069;font-weight:bold">return</span> maxOfLeft; }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37</span><span>                    <span style="color:#078;font-weight:bold">int</span> minOfRight;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38</span><span>                    <span style="color:#069;font-weight:bold">if</span> (i == m) { minOfRight = nums2[j]; }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">39</span><span>                    <span style="color:#069;font-weight:bold">else</span> <span style="color:#069;font-weight:bold">if</span> (j == n) { minOfRight = nums1[i]; }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">40</span><span>                    <span style="color:#069;font-weight:bold">else</span> { minOfRight = Math.Min(nums1[i], nums2[j]); }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">41</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">42</span><span>                    <span style="color:#069;font-weight:bold">return</span> (maxOfLeft + minOfRight) / <span style="color:#f60">2.0</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">43</span><span>                }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">44</span><span>            }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">45</span><span>            <span style="color:#069;font-weight:bold">return</span> <span style="color:#f60">0.0</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">46</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">47</span><span>    }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">48</span><span>}
-</span></span></code></pre></div><p>這段程式碼使用二分搜尋法來合併兩個已排序陣列，並找到中位數。程式碼的主要步驟如下：</p>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="C#">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製C#程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-csharp" data-lang="csharp"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="k">using</span> <span class="nn">System</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="k">namespace</span> <span class="nn">LeetCode</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">    <span class="k">public</span> <span class="k">class</span> <span class="nc">Solution</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">        <span class="k">public</span> <span class="kt">double</span> <span class="n">FindMedianSortedArrays</span><span class="p">(</span><span class="kt">int</span><span class="p">[]</span> <span class="n">nums1</span><span class="p">,</span> <span class="kt">int</span><span class="p">[]</span> <span class="n">nums2</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">            <span class="kt">int</span> <span class="n">m</span> <span class="p">=</span> <span class="n">nums1</span><span class="p">.</span><span class="n">Length</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">            <span class="kt">int</span> <span class="n">n</span> <span class="p">=</span> <span class="n">nums2</span><span class="p">.</span><span class="n">Length</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">            <span class="k">if</span> <span class="p">(</span><span class="n">m</span> <span class="p">&gt;</span> <span class="n">n</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">            <span class="p">{</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl">                <span class="kt">int</span><span class="p">[]</span> <span class="n">temp</span> <span class="p">=</span> <span class="n">nums1</span><span class="p">;</span> <span class="n">nums1</span> <span class="p">=</span> <span class="n">nums2</span><span class="p">;</span> <span class="n">nums2</span> <span class="p">=</span> <span class="n">temp</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">                <span class="kt">int</span> <span class="n">tmp</span> <span class="p">=</span> <span class="n">m</span><span class="p">;</span> <span class="n">m</span> <span class="p">=</span> <span class="n">n</span><span class="p">;</span> <span class="n">n</span> <span class="p">=</span> <span class="n">tmp</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl">            <span class="kt">int</span> <span class="n">imin</span> <span class="p">=</span> <span class="m">0</span><span class="p">,</span> <span class="n">imax</span> <span class="p">=</span> <span class="n">m</span><span class="p">,</span> <span class="n">halfLen</span> <span class="p">=</span> <span class="p">(</span><span class="n">m</span> <span class="p">+</span> <span class="n">n</span> <span class="p">+</span> <span class="m">1</span><span class="p">)</span> <span class="p">/</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">17</span><span class="cl">            <span class="k">while</span> <span class="p">(</span><span class="n">imin</span> <span class="p">&lt;=</span> <span class="n">imax</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">18</span><span class="cl">            <span class="p">{</span>
+</span></span><span class="line"><span class="ln">19</span><span class="cl">                <span class="kt">int</span> <span class="n">i</span> <span class="p">=</span> <span class="p">(</span><span class="n">imin</span> <span class="p">+</span> <span class="n">imax</span><span class="p">)</span> <span class="p">/</span> <span class="m">2</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">20</span><span class="cl">                <span class="kt">int</span> <span class="n">j</span> <span class="p">=</span> <span class="n">halfLen</span> <span class="p">-</span> <span class="n">i</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">21</span><span class="cl">                <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="p">&lt;</span> <span class="n">m</span> <span class="p">&amp;&amp;</span> <span class="n">nums2</span><span class="p">[</span><span class="n">j</span><span class="p">-</span><span class="m">1</span><span class="p">]</span> <span class="p">&gt;</span> <span class="n">nums1</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+</span></span><span class="line"><span class="ln">22</span><span class="cl">                <span class="p">{</span>
+</span></span><span class="line"><span class="ln">23</span><span class="cl">                    <span class="n">imin</span> <span class="p">=</span> <span class="n">i</span> <span class="p">+</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">24</span><span class="cl">                <span class="p">}</span>
+</span></span><span class="line"><span class="ln">25</span><span class="cl">                <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="p">&gt;</span> <span class="m">0</span> <span class="p">&amp;&amp;</span> <span class="n">nums1</span><span class="p">[</span><span class="n">i</span><span class="p">-</span><span class="m">1</span><span class="p">]</span> <span class="p">&gt;</span> <span class="n">nums2</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+</span></span><span class="line"><span class="ln">26</span><span class="cl">                <span class="p">{</span>
+</span></span><span class="line"><span class="ln">27</span><span class="cl">                    <span class="n">imax</span> <span class="p">=</span> <span class="n">i</span> <span class="p">-</span> <span class="m">1</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">28</span><span class="cl">                <span class="p">}</span>
+</span></span><span class="line"><span class="ln">29</span><span class="cl">                <span class="k">else</span>
+</span></span><span class="line"><span class="ln">30</span><span class="cl">                <span class="p">{</span>
+</span></span><span class="line"><span class="ln">31</span><span class="cl">                    <span class="kt">int</span> <span class="n">maxOfLeft</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">32</span><span class="cl">                    <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="p">==</span> <span class="m">0</span><span class="p">)</span> <span class="p">{</span> <span class="n">maxOfLeft</span> <span class="p">=</span> <span class="n">nums2</span><span class="p">[</span><span class="n">j</span><span class="p">-</span><span class="m">1</span><span class="p">];</span> <span class="p">}</span>
+</span></span><span class="line"><span class="ln">33</span><span class="cl">                    <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="n">j</span> <span class="p">==</span> <span class="m">0</span><span class="p">)</span> <span class="p">{</span> <span class="n">maxOfLeft</span> <span class="p">=</span> <span class="n">nums1</span><span class="p">[</span><span class="n">i</span><span class="p">-</span><span class="m">1</span><span class="p">];</span> <span class="p">}</span>
+</span></span><span class="line"><span class="ln">34</span><span class="cl">                    <span class="k">else</span> <span class="p">{</span> <span class="n">maxOfLeft</span> <span class="p">=</span> <span class="n">Math</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="n">nums1</span><span class="p">[</span><span class="n">i</span><span class="p">-</span><span class="m">1</span><span class="p">],</span> <span class="n">nums2</span><span class="p">[</span><span class="n">j</span><span class="p">-</span><span class="m">1</span><span class="p">]);</span> <span class="p">}</span>
+</span></span><span class="line"><span class="ln">35</span><span class="cl">                    <span class="k">if</span> <span class="p">((</span><span class="n">m</span> <span class="p">+</span> <span class="n">n</span><span class="p">)</span> <span class="p">%</span> <span class="m">2</span> <span class="p">==</span> <span class="m">1</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="n">maxOfLeft</span><span class="p">;</span> <span class="p">}</span>
+</span></span><span class="line"><span class="ln">36</span><span class="cl">
+</span></span><span class="line"><span class="ln">37</span><span class="cl">                    <span class="kt">int</span> <span class="n">minOfRight</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">38</span><span class="cl">                    <span class="k">if</span> <span class="p">(</span><span class="n">i</span> <span class="p">==</span> <span class="n">m</span><span class="p">)</span> <span class="p">{</span> <span class="n">minOfRight</span> <span class="p">=</span> <span class="n">nums2</span><span class="p">[</span><span class="n">j</span><span class="p">];</span> <span class="p">}</span>
+</span></span><span class="line"><span class="ln">39</span><span class="cl">                    <span class="k">else</span> <span class="k">if</span> <span class="p">(</span><span class="n">j</span> <span class="p">==</span> <span class="n">n</span><span class="p">)</span> <span class="p">{</span> <span class="n">minOfRight</span> <span class="p">=</span> <span class="n">nums1</span><span class="p">[</span><span class="n">i</span><span class="p">];</span> <span class="p">}</span>
+</span></span><span class="line"><span class="ln">40</span><span class="cl">                    <span class="k">else</span> <span class="p">{</span> <span class="n">minOfRight</span> <span class="p">=</span> <span class="n">Math</span><span class="p">.</span><span class="n">Min</span><span class="p">(</span><span class="n">nums1</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">nums2</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span> <span class="p">}</span>
+</span></span><span class="line"><span class="ln">41</span><span class="cl">
+</span></span><span class="line"><span class="ln">42</span><span class="cl">                    <span class="k">return</span> <span class="p">(</span><span class="n">maxOfLeft</span> <span class="p">+</span> <span class="n">minOfRight</span><span class="p">)</span> <span class="p">/</span> <span class="m">2.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">43</span><span class="cl">                <span class="p">}</span>
+</span></span><span class="line"><span class="ln">44</span><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="ln">45</span><span class="cl">            <span class="k">return</span> <span class="m">0.0</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">46</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">47</span><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="ln">48</span><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure><p>這段程式碼使用二分搜尋法來合併兩個已排序陣列，並找到中位數。程式碼的主要步驟如下：</p>
 <ol>
 <li>
 <p>確保 nums1 的長度不大於 nums2，如果不滿足則交換兩個陣列。</p>
@@ -368,104 +427,66 @@
 <p>當找到正確的分割點時，計算左邊和右邊的最大值和最小值，並返回中位數。</p>
 </li>
 </ol>
-
-        </div>
-
-        
-        <div id="disqus_thread"></div>
-<script type="application/javascript">
-    window.disqus_config = function () {
-    
-    
-    
-    };
-    (function() {
-        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
-            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
-            return;
-        }
-        var d = document, s = d.createElement('script'); s.async = true;
-        s.src = '//' + "https-yucheng2007-github-io" + '.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
-      </div>
-    </div>
-  </div>
 </section>
+<aside id="legacy-comments" style="margin-block:2rem"><button class="jr-btn" type="button" id="jj-old-comments" aria-controls="disqus_thread">查看舊版留言（Disqus）</button><div id="disqus_thread"></div></aside><script defer src="/jj/disqus.js"></script><div class="storyFoot"><a href="/blog/" data-return>返回列表</a><a href="#main">回到文章開頭 ↑</a></div>
 
->
-
-<script>
-  var indexURL = "https://yucheng2007.github.io/index.json"
-</script>
-
-<!-- JS Plugins -->
-
-<script src="https://yucheng2007.github.io/plugins/jQuery/jquery.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/bootstrap/bootstrap.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/slick/slick.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/venobox/venobox.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/fuse.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/mark.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/search.js"></script>
-
-<!-- Main Script -->
-
-<script src="https://yucheng2007.github.io/js/script.min.js"></script>
-
-
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.2.1/js.cookie.min.js"></script>
-<div id="js-cookie-box" class="cookie-box cookie-box-hide">
-  This site uses cookies. By continuing to use this website, you agree to their use. <span id="js-cookie-button"
-    class="btn btn-sm btn-primary ml-2">I Accept</span>
+<section class="related"><h2>延伸閱讀</h2>
+<article class="item" data-path="/blog/leetcode_003/" data-year="2024" data-tags="" data-category="LeetCode">
+  <a class="thumb" href="/blog/leetcode_003/" tabindex="-1" aria-label="LeetCode #3 Longest Substring Without Repeating Characters">
+  <span class="codeart">&lt;/&gt; LeetCode</span></a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/leetcode/">LeetCode</a><time datetime="2024-01-11">2024.01.11</time><span>8 分鐘</span>
 </div>
-<script>
-  (function ($) {
-    const cookieBox = document.getElementById('js-cookie-box');
-    const cookieButton = document.getElementById('js-cookie-button');
-    if (!Cookies.get('cookie-box')) {
-      cookieBox.classList.remove('cookie-box-hide');
-      cookieButton.onclick = function () {
-        Cookies.set('cookie-box', true, {
-          expires:  2 
-    });
-    cookieBox.classList.add('cookie-box-hide');
-  };
-		}
-	}) (jQuery);
-</script>
+  <h3><a href="/blog/leetcode_003/" title="LeetCode #3 Longest Substring Without Repeating Characters">LeetCode #3 Longest Substring Without Repeating Characters</a></h3><p>Given a string s, find the length of the longest substring without repeating characters.</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/leetcode_003/" aria-pressed="false" aria-label="收藏 LeetCode #3 Longest Substring Without Repeating Characters" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
+</svg>
+</button>
 
-<style>
-  .cookie-box {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    text-align: center;
-    z-index: 9999;
-    padding: 1rem 2rem;
-    background: rgb(71, 71, 71);
-    transition: all .75s cubic-bezier(.19, 1, .22, 1);
-    color: #fdfdfd;
-  }
+</article>
 
-  .cookie-box-hide {
-    display: none;
-  }
-</style>
-</body>
+<article class="item" data-path="/blog/leetcode_002/" data-year="2023" data-tags="" data-category="LeetCode">
+  <a class="thumb" href="/blog/leetcode_002/" tabindex="-1" aria-label="LeetCode #2 Add Two Numbers">
+  <span class="codeart">&lt;/&gt; LeetCode</span></a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/leetcode/">LeetCode</a><time datetime="2023-11-13">2023.11.13</time><span>14 分鐘</span>
+</div>
+  <h3><a href="/blog/leetcode_002/" title="LeetCode #2 Add Two Numbers">LeetCode #2 Add Two Numbers</a></h3><p>給定兩個代表非負整數的非空連結串列。數字以相反的順序存儲，每個節點包含一個數字。將這兩個數相加並將和作為一個連結串列返回。</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/leetcode_002/" aria-pressed="false" aria-label="收藏 LeetCode #2 Add Two Numbers" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-</html>
+</svg>
+</button>
+
+</article>
+
+<article class="item" data-path="/blog/leetcode_001/" data-year="2023" data-tags="" data-category="LeetCode">
+  <a class="thumb" href="/blog/leetcode_001/" tabindex="-1" aria-label="LeetCode #1 Two Sum">
+  <span class="codeart">&lt;/&gt; LeetCode</span></a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/leetcode/">LeetCode</a><time datetime="2023-10-13">2023.10.13</time><span>11 分鐘</span>
+</div>
+  <h3><a href="/blog/leetcode_001/" title="LeetCode #1 Two Sum">LeetCode #1 Two Sum</a></h3><p>給定一個整數陣列 nums 和一個整數 target，返回兩個數字的索引，這兩個數字的和等於 target。</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/leetcode_001/" aria-pressed="false" aria-label="收藏 LeetCode #1 Two Sum" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+
+</article>
+</section>
+</article><aside class="toc"><h2>本文目錄</h2><nav aria-label="本文目錄"></nav><a class="tocEnd" href="/books/">閱讀書櫃 ›</a></aside></div>
+</main>
+<footer><div class="wrap foot"><a class="brand" lang="en" href="/"><img src="/jj/mark.svg" width="40" height="40" alt="">JJ’s Blog</a><span>閱讀、技術與生活筆記</span><nav><a href="/about/">關於 JJ</a><a href="/contact/">聯絡 JJ</a><a href="/index.xml">RSS</a></nav></div></footer>
+<dialog id="finder" aria-label="搜尋文章"><form id="search-form" action="/search/"><label for="find">搜尋文章</label><button type="button" data-close aria-label="關閉搜尋"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button><input id="find" name="q" type="search" placeholder="輸入書名、主題或內文" autocomplete="off" maxlength="120"></form><div id="hits" aria-live="polite"></div></dialog>
+<dialog id="zoom" aria-label="放大圖片"><div class="zoomBar"><button data-size>放大圖片</button><button data-close aria-label="關閉圖片"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button></div><div class="canvas"></div></dialog>
+<div id="live" role="status" aria-live="polite"></div><button id="up" class="iconbtn" aria-label="回到頂端" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 14 7-7 7 7"/>
+
+</svg>
+</button>
+</body></html>

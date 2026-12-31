@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://yucheng2007.github.io/blog/2026-annual-review/</loc>
     <lastmod>2026-12-29T20:31:04+08:00</lastmod>
@@ -347,7 +346,7 @@
     <loc>https://yucheng2007.github.io/blog/c008_%E8%81%B7%E5%A0%B4%E4%BA%BA%E5%BF%85%E6%87%82%E7%9A%84%E7%B2%BE%E6%BA%96%E8%A1%A8%E9%81%94%E6%BA%9D%E9%80%9A%E8%A1%93/</loc>
     <lastmod>2024-04-27T07:00:00+08:00</lastmod>
   </url><url>
-    <loc>https://yucheng2007.github.io/blog/b085_%E5%BE%9E-a-%E5%88%B0-a&#43;/</loc>
+    <loc>https://yucheng2007.github.io/blog/b085_%E5%BE%9E-a-%E5%88%B0-a+/</loc>
     <lastmod>2024-04-26T07:00:00+08:00</lastmod>
   </url><url>
     <loc>https://yucheng2007.github.io/blog/b084_%E6%88%91%E5%80%91%E7%82%BA%E4%BB%80%E9%BA%BC%E8%A6%81%E8%AE%80%E6%9B%B8%E7%82%BA%E4%BB%80%E9%BA%BC%E8%A6%81%E5%B7%A5%E4%BD%9C/</loc>
@@ -671,7 +670,6 @@
     <loc>https://yucheng2007.github.io/contact/</loc>
     <lastmod>2019-10-29T13:49:23+06:00</lastmod>
   </url><url>
-    <loc>https://yucheng2007.github.io/search/</loc>
-    <lastmod>2019-10-29T13:49:23+06:00</lastmod>
+    <loc>https://yucheng2007.github.io/books/</loc>
   </url>
 </urlset>

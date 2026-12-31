@@ -1,128 +1,67 @@
-<!DOCTYPE html>
-<html lang="zh-tw"><head>
-  <meta charset="utf-8">
-  <title>JJ&#39;s Blog</title>
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdfcf9">
 
-  <!-- mobile responsive meta -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description"
-    content="給定兩個代表非負整數的非空連結串列。數字以相反的順序存儲，每個節點包含一個數字。將這兩個數相加並將和作為一個連結串列返回。">
-  
-  <meta name="author" content="JJ.Chang">
-  
+<meta name="generator" content="Hugo 0.117.0">
 
-  
-  <meta name="theme-name" content="liva-hugo" />
 
-  <meta name="generator" content="Hugo 0.117.0">
+<title>LeetCode #2 Add Two Numbers｜JJ’s Blog</title>
+<link rel="canonical" href="https://yucheng2007.github.io/blog/leetcode_002/">
+<meta name="description" content="給定兩個代表非負整數的非空連結串列。數字以相反的順序存儲，每個節點包含一個數字。將這兩個數相加並將和作為一個連結串列返回。">
+<meta property="og:site_name" content="JJ’s Blog"><meta property="og:title" content="LeetCode #2 Add Two Numbers">
+<meta property="og:description" content="給定兩個代表非負整數的非空連結串列。數字以相反的順序存儲，每個節點包含一個數字。將這兩個數相加並將和作為一個連結串列返回。"><meta property="og:url" content="https://yucheng2007.github.io/blog/leetcode_002/">
+<meta property="og:image" content="https://yucheng2007.github.io/images/author.png">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="JJ’s Blog" href="/index.xml">
+<link rel="icon" href="/jj/mark.svg"><link rel="stylesheet" href="/jj/style.css">
+<link rel="stylesheet" href="/jj/code.min.e4f92ed8fe4e6c2912600908f257b86b4f6da2d60615272329f759be3b088a20.css">
+<script defer src="/jj/code.d9457367e54e290b783c3f161f2611cda7f2524fb83035d0e0db26f88e81a676.js"></script>
+<script defer src="/jj/site.js"></script>
+<script defer src="/jj/ga.js"></script>
+</head>
+<body data-section="blog" data-kind="page">
+<a class="skip" href="#main">直接看內容</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" lang="en" href="/" aria-label="JJ’s Blog 首頁"><img src="/jj/mark.svg" width="43" height="40" alt="">JJ’s Blog</a>
+<nav aria-label="主選單">
+<a href="/">首頁</a>
+<a href="/books/">閱讀書櫃</a>
+<a href="/blog/" aria-current="page">全部文章</a>
+<a href="/about/">關於 JJ</a>
+</nav>
+<div class="quick"><a class="searchBtn" href="/search/" data-search aria-label="搜尋文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.3 5.3"/>
 
-  <!-- plugins -->
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/bootstrap/bootstrap.min.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/slick/slick.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/themify-icons/themify-icons.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/venobox/venobox.css ">
-  
+</svg>
+<span>搜尋文章</span><kbd>/</kbd></a><a class="iconbtn" href="/saved/" aria-label="我的收藏"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-  <!-- Main Stylesheet -->
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/scss/style.min.css" media="screen">
+</svg>
+<i hidden></i></a></div>
+</div><div id="progress"></div></header>
 
-  <!--Favicon-->
-  <link rel="shortcut icon" href="https://yucheng2007.github.io/images/favicon.png " type="image/x-icon">
-  <link rel="icon" href="https://yucheng2007.github.io/images/favicon.png " type="image/x-icon">
+<main id="main">
 
-  
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-49V7315XN5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+<div class="wrap story"><article><div class="bread"><a data-return href="/blog/">返回文章列表</a><span> / </span><a class="category" href="/categories/leetcode/">LeetCode</a></div>
+<h1>LeetCode #2 Add Two Numbers</h1>
+<div class="storyMeta"><div class="byline"><time datetime="2023-11-13">2023.11.13</time><span>14 分鐘</span>
+</div><div class="storyTools"><button data-font="-1" aria-label="縮小文字">A−</button><button data-font="1" aria-label="放大文字">A+</button><button class="save iconbtn" type="button" data-save="/blog/leetcode_002/" aria-pressed="false" aria-label="收藏 LeetCode #2 Add Two Numbers" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-    gtag('config', 'G-49V7315XN5');
-  </script>
-</head><body>
-<!-- preloader start -->
-<div class="preloader">
-  
-</div>
-<!-- preloader end -->
-<!-- navigation -->
-<header class="navigation">
-  <div class="container">
-    
-    <nav class="navbar navbar-expand-lg navbar-white bg-transparent border-bottom pl-0">
-      <a class="navbar-brand" href="https://yucheng2007.github.io">
-        <span class="text-body">JJ's Blog</span>
-      </a>
+</svg>
+</button>
+<button data-copy aria-label="複製文章網址"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
 
-      <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation">
-        <i class="ti-menu"></i>
-      </button>
+</svg>
+</button></div></div>
+<p class="intro">給定兩個代表非負整數的非空連結串列。數字以相反的順序存儲，每個節點包含一個數字。將這兩個數相加並將和作為一個連結串列返回。</p>
+<details class="mobileToc" hidden><summary>本文目錄</summary><nav></nav></details>
 
-      <div class="collapse navbar-collapse text-center" id="navigation">
-        
-        <div style="flex: 1;"></div>
-
-        <ul class="navbar-nav">
-           
-          
-          <li class="nav-item"> 
-            <a class="nav-link" href="https://yucheng2007.github.io/blog/">Blog</a>
-          </li>
-          
-           
-          
-          <li class="nav-item"> 
-            <a class="nav-link" href="https://yucheng2007.github.io/about/">About</a>
-          </li>
-          
-          
-        </ul>
-
-        
-        <!-- search -->
-        <div class="search pl-lg-4">
-          <button id="searchOpen" class="search-btn"><i class="ti-search"></i></button>
-          <div class="search-wrapper">
-            <form action="https://yucheng2007.github.io//search" class="h-100">
-              <input class="search-box px-4" id="search-query" name="s" type="search" placeholder="Type & Hit Enter...">
-            </form>
-            <button id="searchClose" class="search-close"><i class="ti-close text-dark"></i></button>
-          </div>
-        </div>
-        
-
-        
-      </div>
-    </nav>
-  </div>
-</header>
-<!-- /navigation -->
-
-<section class="section-sm">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-10 mx-auto">
-        <h2>LeetCode #2 Add Two Numbers</h2>
-        <div class="mb-3 post-meta">
-          <span>By JJ.Chang</span>
-          
-          <span class="border-bottom border-primary px-2 mx-1"></span>
-          <span>2023-11-13</span>
-          
-          <span class="border-bottom border-primary px-2 mx-1"></span>
-          
-          <a href="/categories/leetcode" class="text-primary">Leet code</a>
-          
-        </div>
-        
-        <hr class="my-4" style="border-color: lightgray; border-width: 2px; border-style: solid; font-weight: bold;">
-        <div class="content mb-5">
-          <h4 id="1-題目problem-statement">1. 題目（Problem Statement）</h4>
+<section class="prose"><h4 id="1-題目problem-statement">1. 題目（Problem Statement）</h4>
 <ul>
 <li>
 <p><strong>英文：</strong></p>
@@ -138,63 +77,103 @@
 <h4 id="2-題目說明與解決方案explanation-and-solution">2. 題目說明與解決方案（Explanation and Solution）</h4>
 <p>這是一個常見的鏈表問題，需要模擬加法的過程。我們從鏈表的頭部開始，將相應位置的數字相加，並記錄進位。最終，我們得到了一個新的鏈表，代表兩數之和。</p>
 <h4 id="3-範例example">3. 範例（Example）</h4>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#309;font-weight:bold">Input</span>:<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span><span style="color:#bbb">  </span><span style="color:#309;font-weight:bold">L1</span>:<span style="color:#bbb"> </span><span style="color:#f60">2</span><span style="color:#bbb"> </span>-&gt; 4 -&gt; 3<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span><span style="color:#bbb">  </span><span style="color:#309;font-weight:bold">L2</span>:<span style="color:#bbb"> </span><span style="color:#f60">5</span><span style="color:#bbb"> </span>-&gt; 6 -&gt; 4<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span><span style="color:#bbb"></span><span style="color:#309;font-weight:bold">Output</span>:<span style="color:#bbb">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span><span style="color:#bbb">  </span><span style="color:#309;font-weight:bold">Result</span>:<span style="color:#bbb"> </span><span style="color:#f60">7</span><span style="color:#bbb"> </span>-&gt; 0 -&gt; 8<span style="color:#bbb">
-</span></span></span></code></pre></div><h4 id="4-限制條件constraints">4. 限制條件（Constraints）</h4>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="YAML">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製YAML程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="ln">1</span><span class="cl"><span class="nt">Input</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="w">  </span><span class="nt">L1</span><span class="p">:</span><span class="w"> </span><span class="m">2</span><span class="w"> </span>-<span class="l">&gt; 4 -&gt; 3</span><span class="w">
+</span></span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="w">  </span><span class="nt">L2</span><span class="p">:</span><span class="w"> </span><span class="m">5</span><span class="w"> </span>-<span class="l">&gt; 6 -&gt; 4</span><span class="w">
+</span></span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="w"></span><span class="nt">Output</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="w">  </span><span class="nt">Result</span><span class="p">:</span><span class="w"> </span><span class="m">7</span><span class="w"> </span>-<span class="l">&gt; 0 -&gt; 8</span></span></span></code></pre></div></figure><h4 id="4-限制條件constraints">4. 限制條件（Constraints）</h4>
 <ul>
 <li>節點數介於 1 到 100 之間。</li>
 <li>每個節點包含一個數字，範圍是 0 到 9。</li>
 <li>這兩個鏈表表示的數字是非負整數。</li>
 </ul>
 <h4 id="5-c-解法c-solution">5. C# 解法（C# Solution）</h4>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#069;font-weight:bold">namespace</span> <span style="color:#0cf;font-weight:bold">UnitTestDay2_AddTwoNumbers</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>    <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">class</span> <span style="color:#0a8;font-weight:bold">Solution</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>    {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>        <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">class</span> <span style="color:#0a8;font-weight:bold">ListNode</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>            <span style="color:#069;font-weight:bold">public</span> <span style="color:#078;font-weight:bold">int</span> val;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>            <span style="color:#069;font-weight:bold">public</span> ListNode next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>            <span style="color:#069;font-weight:bold">public</span> ListNode( <span style="color:#078;font-weight:bold">int</span> val = <span style="color:#f60">0</span>, ListNode next = <span style="color:#069;font-weight:bold">null</span> )
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>            {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>                <span style="color:#069;font-weight:bold">this</span>.val = val;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>                <span style="color:#069;font-weight:bold">this</span>.next = next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>            }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>        <span style="color:#069;font-weight:bold">public</span> ListNode AddTwoNumbers( ListNode l1, ListNode l2 )
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>            ListNode dummyHead = <span style="color:#069;font-weight:bold">new</span> ListNode( <span style="color:#f60">0</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>            ListNode current = dummyHead;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>            <span style="color:#078;font-weight:bold">int</span> carry = <span style="color:#f60">0</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>            <span style="color:#069;font-weight:bold">while</span> (l1 != <span style="color:#069;font-weight:bold">null</span> || l2 != <span style="color:#069;font-weight:bold">null</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>            {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>                <span style="color:#078;font-weight:bold">int</span> x = l1?.val ?? <span style="color:#f60">0</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>                <span style="color:#078;font-weight:bold">int</span> y = l2?.val ?? <span style="color:#f60">0</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>                <span style="color:#078;font-weight:bold">int</span> sum = carry + x + y;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span>                carry = sum / <span style="color:#f60">10</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span>                current.next = <span style="color:#069;font-weight:bold">new</span> ListNode( sum % <span style="color:#f60">10</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31</span><span>                l1 = l1?.next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32</span><span>                l2 = l2?.next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33</span><span>                current = current.next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34</span><span>            }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span>            <span style="color:#069;font-weight:bold">if</span> (carry &gt; <span style="color:#f60">0</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37</span><span>            {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38</span><span>                current.next = <span style="color:#069;font-weight:bold">new</span> ListNode( carry );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">39</span><span>            }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">40</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">41</span><span>            <span style="color:#069;font-weight:bold">return</span> dummyHead.next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">42</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">43</span><span>    }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">44</span><span>}
-</span></span></code></pre></div><h4 id="6-c-程式碼說明c-code-explanation">6. C# 程式碼說明（C# Code Explanation）</h4>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="C#">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製C#程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-csharp" data-lang="csharp"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="k">namespace</span> <span class="nn">UnitTestDay2_AddTwoNumbers</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">    <span class="k">public</span> <span class="k">class</span> <span class="nc">Solution</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">        <span class="k">public</span> <span class="k">class</span> <span class="nc">ListNode</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">            <span class="k">public</span> <span class="kt">int</span> <span class="n">val</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">            <span class="k">public</span> <span class="n">ListNode</span> <span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">            <span class="k">public</span> <span class="n">ListNode</span><span class="p">(</span> <span class="kt">int</span> <span class="n">val</span> <span class="p">=</span> <span class="m">0</span><span class="p">,</span> <span class="n">ListNode</span> <span class="n">next</span> <span class="p">=</span> <span class="k">null</span> <span class="p">)</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">            <span class="p">{</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">                <span class="k">this</span><span class="p">.</span><span class="n">val</span> <span class="p">=</span> <span class="n">val</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">                <span class="k">this</span><span class="p">.</span><span class="n">next</span> <span class="p">=</span> <span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">
+</span></span><span class="line"><span class="ln">16</span><span class="cl">        <span class="k">public</span> <span class="n">ListNode</span> <span class="n">AddTwoNumbers</span><span class="p">(</span> <span class="n">ListNode</span> <span class="n">l1</span><span class="p">,</span> <span class="n">ListNode</span> <span class="n">l2</span> <span class="p">)</span>
+</span></span><span class="line"><span class="ln">17</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">18</span><span class="cl">            <span class="n">ListNode</span> <span class="n">dummyHead</span> <span class="p">=</span> <span class="k">new</span> <span class="n">ListNode</span><span class="p">(</span> <span class="m">0</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">19</span><span class="cl">            <span class="n">ListNode</span> <span class="n">current</span> <span class="p">=</span> <span class="n">dummyHead</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">20</span><span class="cl">            <span class="kt">int</span> <span class="n">carry</span> <span class="p">=</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">21</span><span class="cl">
+</span></span><span class="line"><span class="ln">22</span><span class="cl">            <span class="k">while</span> <span class="p">(</span><span class="n">l1</span> <span class="p">!=</span> <span class="k">null</span> <span class="p">||</span> <span class="n">l2</span> <span class="p">!=</span> <span class="k">null</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">23</span><span class="cl">            <span class="p">{</span>
+</span></span><span class="line"><span class="ln">24</span><span class="cl">                <span class="kt">int</span> <span class="n">x</span> <span class="p">=</span> <span class="n">l1</span><span class="p">?.</span><span class="n">val</span> <span class="p">??</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">25</span><span class="cl">                <span class="kt">int</span> <span class="n">y</span> <span class="p">=</span> <span class="n">l2</span><span class="p">?.</span><span class="n">val</span> <span class="p">??</span> <span class="m">0</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">26</span><span class="cl">                <span class="kt">int</span> <span class="n">sum</span> <span class="p">=</span> <span class="n">carry</span> <span class="p">+</span> <span class="n">x</span> <span class="p">+</span> <span class="n">y</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">27</span><span class="cl">
+</span></span><span class="line"><span class="ln">28</span><span class="cl">                <span class="n">carry</span> <span class="p">=</span> <span class="n">sum</span> <span class="p">/</span> <span class="m">10</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">29</span><span class="cl">                <span class="n">current</span><span class="p">.</span><span class="n">next</span> <span class="p">=</span> <span class="k">new</span> <span class="n">ListNode</span><span class="p">(</span> <span class="n">sum</span> <span class="p">%</span> <span class="m">10</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">30</span><span class="cl">
+</span></span><span class="line"><span class="ln">31</span><span class="cl">                <span class="n">l1</span> <span class="p">=</span> <span class="n">l1</span><span class="p">?.</span><span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">32</span><span class="cl">                <span class="n">l2</span> <span class="p">=</span> <span class="n">l2</span><span class="p">?.</span><span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">33</span><span class="cl">                <span class="n">current</span> <span class="p">=</span> <span class="n">current</span><span class="p">.</span><span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">34</span><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="ln">35</span><span class="cl">
+</span></span><span class="line"><span class="ln">36</span><span class="cl">            <span class="k">if</span> <span class="p">(</span><span class="n">carry</span> <span class="p">&gt;</span> <span class="m">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">37</span><span class="cl">            <span class="p">{</span>
+</span></span><span class="line"><span class="ln">38</span><span class="cl">                <span class="n">current</span><span class="p">.</span><span class="n">next</span> <span class="p">=</span> <span class="k">new</span> <span class="n">ListNode</span><span class="p">(</span> <span class="n">carry</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">39</span><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="ln">40</span><span class="cl">
+</span></span><span class="line"><span class="ln">41</span><span class="cl">            <span class="k">return</span> <span class="n">dummyHead</span><span class="p">.</span><span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">42</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">43</span><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="ln">44</span><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure><h4 id="6-c-程式碼說明c-code-explanation">6. C# 程式碼說明（C# Code Explanation）</h4>
 <p>這是 C# 的解法，我們使用了 ListNode 類別來表示連結串列中的節點。主要邏輯在 <strong><code>AddTwoNumbers</code></strong> 方法中。</p>
 <ul>
 <li>我們建立一個 dummyHead 作為結果連結串列的虛擬頭節點，方便操作。</li>
@@ -208,125 +187,165 @@
 <li>最終，我們返回 dummyHead 的下一個節點，即最終的結果連結串列。</li>
 </ul>
 <h4 id="7-c-單元測試c-unit-tests">7. C# 單元測試（C# Unit Tests）</h4>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-csharp" data-lang="csharp"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#069;font-weight:bold">namespace</span> <span style="color:#0cf;font-weight:bold">UnitTestDay2_AddTwoNumbers.Tests</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span><span style="color:#309">    [TestClass()]</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>    <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">class</span> <span style="color:#0a8;font-weight:bold">SolutionTests</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>    {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>        <span style="color:#069;font-weight:bold">private</span> Solution UT = <span style="color:#069;font-weight:bold">new</span> Solution();
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span><span style="color:#309">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span><span style="color:#309">        [TestMethod()]</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>        <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">void</span> Test1()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>            <span style="color:#09f;font-style:italic">// Arrange</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>            ListNode l1 = CreateLinkedList( <span style="color:#f60">2</span>, <span style="color:#f60">4</span>, <span style="color:#f60">3</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>            ListNode l2 = CreateLinkedList( <span style="color:#f60">5</span>, <span style="color:#f60">6</span>, <span style="color:#f60">4</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>            ListNode expected = CreateLinkedList( <span style="color:#f60">7</span>, <span style="color:#f60">0</span>, <span style="color:#f60">8</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>            <span style="color:#09f;font-style:italic">// Act</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>            ListNode result = UT.AddTwoNumbers( l1, l2 );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>            <span style="color:#09f;font-style:italic">// Assert</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>            Assert.IsTrue( CompareLinkedLists( expected, result ) );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span><span style="color:#309">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span><span style="color:#309">        [TestMethod()]</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>        <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">void</span> Test2()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>            <span style="color:#09f;font-style:italic">// Arrange</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span>            ListNode l1 = CreateLinkedList( <span style="color:#f60">0</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span>            ListNode l2 = CreateLinkedList( <span style="color:#f60">0</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span>            ListNode expected = CreateLinkedList( <span style="color:#f60">0</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31</span><span>            <span style="color:#09f;font-style:italic">// Act</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32</span><span>            ListNode result = UT.AddTwoNumbers( l1, l2 );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34</span><span>            <span style="color:#09f;font-style:italic">// Assert</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35</span><span>            Assert.IsTrue( CompareLinkedLists( expected, result ) );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37</span><span><span style="color:#309">
-</span></span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38</span><span><span style="color:#309">        [TestMethod()]</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">39</span><span>        <span style="color:#069;font-weight:bold">public</span> <span style="color:#069;font-weight:bold">void</span> Test3()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">40</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">41</span><span>            <span style="color:#09f;font-style:italic">// Arrange</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">42</span><span>            ListNode l1 = CreateLinkedList( <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">43</span><span>            ListNode l2 = CreateLinkedList( <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">44</span><span>            ListNode expected = CreateLinkedList( <span style="color:#f60">8</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">0</span>, <span style="color:#f60">0</span>, <span style="color:#f60">0</span>, <span style="color:#f60">1</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">45</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">46</span><span>            <span style="color:#09f;font-style:italic">// Act</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">47</span><span>            ListNode result = UT.AddTwoNumbers( l1, l2 );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">48</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">49</span><span>            <span style="color:#09f;font-style:italic">// Assert</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">50</span><span>            Assert.IsTrue( CompareLinkedLists( expected, result ) );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">51</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">52</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">53</span><span>        <span style="color:#09f;font-style:italic">// Helper method to create a linked list from an array of values</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">54</span><span>        <span style="color:#069;font-weight:bold">private</span> ListNode CreateLinkedList( <span style="color:#069;font-weight:bold">params</span> <span style="color:#078;font-weight:bold">int</span>[] values )
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">55</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">56</span><span>            <span style="color:#069;font-weight:bold">if</span> (values == <span style="color:#069;font-weight:bold">null</span> || values.Length == <span style="color:#f60">0</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">57</span><span>                <span style="color:#069;font-weight:bold">return</span> <span style="color:#069;font-weight:bold">null</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">58</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">59</span><span>            ListNode head = <span style="color:#069;font-weight:bold">new</span> ListNode( values[<span style="color:#f60">0</span>] );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">60</span><span>            ListNode current = head;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">61</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">62</span><span>            <span style="color:#069;font-weight:bold">for</span> (<span style="color:#078;font-weight:bold">int</span> i = <span style="color:#f60">1</span>; i &lt; values.Length; i++)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">63</span><span>            {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">64</span><span>                current.next = <span style="color:#069;font-weight:bold">new</span> ListNode( values[i] );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">65</span><span>                current = current.next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">66</span><span>            }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">67</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">68</span><span>            <span style="color:#069;font-weight:bold">return</span> head;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">69</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">70</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">71</span><span>        <span style="color:#09f;font-style:italic">// Helper function to compare two linked lists</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">72</span><span>        <span style="color:#069;font-weight:bold">private</span> <span style="color:#078;font-weight:bold">bool</span> CompareLinkedLists( ListNode list1, ListNode list2 )
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">73</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">74</span><span>            <span style="color:#069;font-weight:bold">while</span> (list1 != <span style="color:#069;font-weight:bold">null</span> &amp;&amp; list2 != <span style="color:#069;font-weight:bold">null</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">75</span><span>            {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">76</span><span>                <span style="color:#069;font-weight:bold">if</span> (list1.val != list2.val)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">77</span><span>                {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">78</span><span>                    <span style="color:#069;font-weight:bold">return</span> <span style="color:#069;font-weight:bold">false</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">79</span><span>                }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">80</span><span>                list1 = list1.next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">81</span><span>                list2 = list2.next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">82</span><span>            }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">83</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">84</span><span>            <span style="color:#09f;font-style:italic">// Check if both lists are of equal length</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">85</span><span>            <span style="color:#069;font-weight:bold">return</span> list1 == <span style="color:#069;font-weight:bold">null</span> &amp;&amp; list2 == <span style="color:#069;font-weight:bold">null</span>;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">86</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">87</span><span>    }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">88</span><span>}
-</span></span></code></pre></div><h4 id="8-python-解法python-solution">8. Python 解法（Python Solution）</h4>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span><span style="color:#069;font-weight:bold">class</span> <span style="color:#0a8;font-weight:bold">ListNode</span>:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>    <span style="color:#069;font-weight:bold">def</span> __init__(self, val<span style="color:#555">=</span><span style="color:#f60">0</span>, <span style="color:#366">next</span><span style="color:#555">=</span><span style="color:#069;font-weight:bold">None</span>):
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>        self<span style="color:#555">.</span>val <span style="color:#555">=</span> val
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>        self<span style="color:#555">.</span>next <span style="color:#555">=</span> <span style="color:#366">next</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span><span style="color:#069;font-weight:bold">class</span> <span style="color:#0a8;font-weight:bold">Solution</span>:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>    <span style="color:#069;font-weight:bold">def</span> <span style="color:#c0f">addTwoNumbers</span>(self, l1: ListNode, l2: ListNode) <span style="color:#555">-&gt;</span> ListNode:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>        dummy_head <span style="color:#555">=</span> ListNode(<span style="color:#f60">0</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>        current <span style="color:#555">=</span> dummy_head
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>        carry <span style="color:#555">=</span> <span style="color:#f60">0</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>        <span style="color:#069;font-weight:bold">while</span> l1 <span style="color:#000;font-weight:bold">or</span> l2:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>            x <span style="color:#555">=</span> l1<span style="color:#555">.</span>val <span style="color:#069;font-weight:bold">if</span> l1 <span style="color:#069;font-weight:bold">else</span> <span style="color:#f60">0</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>            y <span style="color:#555">=</span> l2<span style="color:#555">.</span>val <span style="color:#069;font-weight:bold">if</span> l2 <span style="color:#069;font-weight:bold">else</span> <span style="color:#f60">0</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>            _sum <span style="color:#555">=</span> carry <span style="color:#555">+</span> x <span style="color:#555">+</span> y
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>            carry <span style="color:#555">=</span> _sum <span style="color:#555">//</span> <span style="color:#f60">10</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>            current<span style="color:#555">.</span>next <span style="color:#555">=</span> ListNode(_sum <span style="color:#555">%</span> <span style="color:#f60">10</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>            <span style="color:#069;font-weight:bold">if</span> l1:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>                l1 <span style="color:#555">=</span> l1<span style="color:#555">.</span>next
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>            <span style="color:#069;font-weight:bold">if</span> l2:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>                l2 <span style="color:#555">=</span> l2<span style="color:#555">.</span>next
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>            current <span style="color:#555">=</span> current<span style="color:#555">.</span>next
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>        <span style="color:#069;font-weight:bold">if</span> carry <span style="color:#555">&gt;</span> <span style="color:#f60">0</span>:
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span>            current<span style="color:#555">.</span>next <span style="color:#555">=</span> ListNode(carry)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span>        <span style="color:#069;font-weight:bold">return</span> dummy_head<span style="color:#555">.</span>next
-</span></span></code></pre></div><h4 id="9-python-程式碼說明python-code-explanation">9. Python 程式碼說明（Python Code Explanation）</h4>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="C#">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製C#程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-csharp" data-lang="csharp"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="k">namespace</span> <span class="nn">UnitTestDay2_AddTwoNumbers.Tests</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="na">    [TestClass()]</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">    <span class="k">public</span> <span class="k">class</span> <span class="nc">SolutionTests</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">        <span class="k">private</span> <span class="n">Solution</span> <span class="n">UT</span> <span class="p">=</span> <span class="k">new</span> <span class="n">Solution</span><span class="p">();</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="na">
+</span></span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="na">        [TestMethod()]</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">        <span class="k">public</span> <span class="k">void</span> <span class="n">Test1</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">            <span class="c1">// Arrange</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l1</span> <span class="p">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="m">2</span><span class="p">,</span> <span class="m">4</span><span class="p">,</span> <span class="m">3</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l2</span> <span class="p">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="m">5</span><span class="p">,</span> <span class="m">6</span><span class="p">,</span> <span class="m">4</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">            <span class="n">ListNode</span> <span class="n">expected</span> <span class="p">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="m">7</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">8</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">
+</span></span><span class="line"><span class="ln">16</span><span class="cl">            <span class="c1">// Act</span>
+</span></span><span class="line"><span class="ln">17</span><span class="cl">            <span class="n">ListNode</span> <span class="n">result</span> <span class="p">=</span> <span class="n">UT</span><span class="p">.</span><span class="n">AddTwoNumbers</span><span class="p">(</span> <span class="n">l1</span><span class="p">,</span> <span class="n">l2</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">18</span><span class="cl">
+</span></span><span class="line"><span class="ln">19</span><span class="cl">            <span class="c1">// Assert</span>
+</span></span><span class="line"><span class="ln">20</span><span class="cl">            <span class="n">Assert</span><span class="p">.</span><span class="n">IsTrue</span><span class="p">(</span> <span class="n">CompareLinkedLists</span><span class="p">(</span> <span class="n">expected</span><span class="p">,</span> <span class="n">result</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">21</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">22</span><span class="cl"><span class="na">
+</span></span></span><span class="line"><span class="ln">23</span><span class="cl"><span class="na">        [TestMethod()]</span>
+</span></span><span class="line"><span class="ln">24</span><span class="cl">        <span class="k">public</span> <span class="k">void</span> <span class="n">Test2</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">25</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">26</span><span class="cl">            <span class="c1">// Arrange</span>
+</span></span><span class="line"><span class="ln">27</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l1</span> <span class="p">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="m">0</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">28</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l2</span> <span class="p">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="m">0</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">29</span><span class="cl">            <span class="n">ListNode</span> <span class="n">expected</span> <span class="p">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="m">0</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">30</span><span class="cl">
+</span></span><span class="line"><span class="ln">31</span><span class="cl">            <span class="c1">// Act</span>
+</span></span><span class="line"><span class="ln">32</span><span class="cl">            <span class="n">ListNode</span> <span class="n">result</span> <span class="p">=</span> <span class="n">UT</span><span class="p">.</span><span class="n">AddTwoNumbers</span><span class="p">(</span> <span class="n">l1</span><span class="p">,</span> <span class="n">l2</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">33</span><span class="cl">
+</span></span><span class="line"><span class="ln">34</span><span class="cl">            <span class="c1">// Assert</span>
+</span></span><span class="line"><span class="ln">35</span><span class="cl">            <span class="n">Assert</span><span class="p">.</span><span class="n">IsTrue</span><span class="p">(</span> <span class="n">CompareLinkedLists</span><span class="p">(</span> <span class="n">expected</span><span class="p">,</span> <span class="n">result</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">36</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">37</span><span class="cl"><span class="na">
+</span></span></span><span class="line"><span class="ln">38</span><span class="cl"><span class="na">        [TestMethod()]</span>
+</span></span><span class="line"><span class="ln">39</span><span class="cl">        <span class="k">public</span> <span class="k">void</span> <span class="n">Test3</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">40</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">41</span><span class="cl">            <span class="c1">// Arrange</span>
+</span></span><span class="line"><span class="ln">42</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l1</span> <span class="p">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="m">9</span><span class="p">,</span> <span class="m">9</span><span class="p">,</span> <span class="m">9</span><span class="p">,</span> <span class="m">9</span><span class="p">,</span> <span class="m">9</span><span class="p">,</span> <span class="m">9</span><span class="p">,</span> <span class="m">9</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">43</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l2</span> <span class="p">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="m">9</span><span class="p">,</span> <span class="m">9</span><span class="p">,</span> <span class="m">9</span><span class="p">,</span> <span class="m">9</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">44</span><span class="cl">            <span class="n">ListNode</span> <span class="n">expected</span> <span class="p">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="m">8</span><span class="p">,</span> <span class="m">9</span><span class="p">,</span> <span class="m">9</span><span class="p">,</span> <span class="m">9</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">0</span><span class="p">,</span> <span class="m">1</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">45</span><span class="cl">
+</span></span><span class="line"><span class="ln">46</span><span class="cl">            <span class="c1">// Act</span>
+</span></span><span class="line"><span class="ln">47</span><span class="cl">            <span class="n">ListNode</span> <span class="n">result</span> <span class="p">=</span> <span class="n">UT</span><span class="p">.</span><span class="n">AddTwoNumbers</span><span class="p">(</span> <span class="n">l1</span><span class="p">,</span> <span class="n">l2</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">48</span><span class="cl">
+</span></span><span class="line"><span class="ln">49</span><span class="cl">            <span class="c1">// Assert</span>
+</span></span><span class="line"><span class="ln">50</span><span class="cl">            <span class="n">Assert</span><span class="p">.</span><span class="n">IsTrue</span><span class="p">(</span> <span class="n">CompareLinkedLists</span><span class="p">(</span> <span class="n">expected</span><span class="p">,</span> <span class="n">result</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">51</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">52</span><span class="cl">
+</span></span><span class="line"><span class="ln">53</span><span class="cl">        <span class="c1">// Helper method to create a linked list from an array of values</span>
+</span></span><span class="line"><span class="ln">54</span><span class="cl">        <span class="k">private</span> <span class="n">ListNode</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="k">params</span> <span class="kt">int</span><span class="p">[]</span> <span class="n">values</span> <span class="p">)</span>
+</span></span><span class="line"><span class="ln">55</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">56</span><span class="cl">            <span class="k">if</span> <span class="p">(</span><span class="n">values</span> <span class="p">==</span> <span class="k">null</span> <span class="p">||</span> <span class="n">values</span><span class="p">.</span><span class="n">Length</span> <span class="p">==</span> <span class="m">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">57</span><span class="cl">                <span class="k">return</span> <span class="k">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">58</span><span class="cl">
+</span></span><span class="line"><span class="ln">59</span><span class="cl">            <span class="n">ListNode</span> <span class="n">head</span> <span class="p">=</span> <span class="k">new</span> <span class="n">ListNode</span><span class="p">(</span> <span class="n">values</span><span class="p">[</span><span class="m">0</span><span class="p">]</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">60</span><span class="cl">            <span class="n">ListNode</span> <span class="n">current</span> <span class="p">=</span> <span class="n">head</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">61</span><span class="cl">
+</span></span><span class="line"><span class="ln">62</span><span class="cl">            <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="p">=</span> <span class="m">1</span><span class="p">;</span> <span class="n">i</span> <span class="p">&lt;</span> <span class="n">values</span><span class="p">.</span><span class="n">Length</span><span class="p">;</span> <span class="n">i</span><span class="p">++)</span>
+</span></span><span class="line"><span class="ln">63</span><span class="cl">            <span class="p">{</span>
+</span></span><span class="line"><span class="ln">64</span><span class="cl">                <span class="n">current</span><span class="p">.</span><span class="n">next</span> <span class="p">=</span> <span class="k">new</span> <span class="n">ListNode</span><span class="p">(</span> <span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">65</span><span class="cl">                <span class="n">current</span> <span class="p">=</span> <span class="n">current</span><span class="p">.</span><span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">66</span><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="ln">67</span><span class="cl">
+</span></span><span class="line"><span class="ln">68</span><span class="cl">            <span class="k">return</span> <span class="n">head</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">69</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">70</span><span class="cl">
+</span></span><span class="line"><span class="ln">71</span><span class="cl">        <span class="c1">// Helper function to compare two linked lists</span>
+</span></span><span class="line"><span class="ln">72</span><span class="cl">        <span class="k">private</span> <span class="kt">bool</span> <span class="n">CompareLinkedLists</span><span class="p">(</span> <span class="n">ListNode</span> <span class="n">list1</span><span class="p">,</span> <span class="n">ListNode</span> <span class="n">list2</span> <span class="p">)</span>
+</span></span><span class="line"><span class="ln">73</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">74</span><span class="cl">            <span class="k">while</span> <span class="p">(</span><span class="n">list1</span> <span class="p">!=</span> <span class="k">null</span> <span class="p">&amp;&amp;</span> <span class="n">list2</span> <span class="p">!=</span> <span class="k">null</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">75</span><span class="cl">            <span class="p">{</span>
+</span></span><span class="line"><span class="ln">76</span><span class="cl">                <span class="k">if</span> <span class="p">(</span><span class="n">list1</span><span class="p">.</span><span class="n">val</span> <span class="p">!=</span> <span class="n">list2</span><span class="p">.</span><span class="n">val</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">77</span><span class="cl">                <span class="p">{</span>
+</span></span><span class="line"><span class="ln">78</span><span class="cl">                    <span class="k">return</span> <span class="k">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">79</span><span class="cl">                <span class="p">}</span>
+</span></span><span class="line"><span class="ln">80</span><span class="cl">                <span class="n">list1</span> <span class="p">=</span> <span class="n">list1</span><span class="p">.</span><span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">81</span><span class="cl">                <span class="n">list2</span> <span class="p">=</span> <span class="n">list2</span><span class="p">.</span><span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">82</span><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="ln">83</span><span class="cl">
+</span></span><span class="line"><span class="ln">84</span><span class="cl">            <span class="c1">// Check if both lists are of equal length</span>
+</span></span><span class="line"><span class="ln">85</span><span class="cl">            <span class="k">return</span> <span class="n">list1</span> <span class="p">==</span> <span class="k">null</span> <span class="p">&amp;&amp;</span> <span class="n">list2</span> <span class="p">==</span> <span class="k">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">86</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">87</span><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="ln">88</span><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure><h4 id="8-python-解法python-solution">8. Python 解法（Python Solution）</h4>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="Python">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製Python程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="k">class</span> <span class="nc">ListNode</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl">    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">val</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="nb">next</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">val</span> <span class="o">=</span> <span class="n">val</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">        <span class="bp">self</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="nb">next</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="k">class</span> <span class="nc">Solution</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">    <span class="k">def</span> <span class="nf">addTwoNumbers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">l1</span><span class="p">:</span> <span class="n">ListNode</span><span class="p">,</span> <span class="n">l2</span><span class="p">:</span> <span class="n">ListNode</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ListNode</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">        <span class="n">dummy_head</span> <span class="o">=</span> <span class="n">ListNode</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">        <span class="n">current</span> <span class="o">=</span> <span class="n">dummy_head</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">        <span class="n">carry</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">
+</span></span><span class="line"><span class="ln">12</span><span class="cl">        <span class="k">while</span> <span class="n">l1</span> <span class="ow">or</span> <span class="n">l2</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl">            <span class="n">x</span> <span class="o">=</span> <span class="n">l1</span><span class="o">.</span><span class="n">val</span> <span class="k">if</span> <span class="n">l1</span> <span class="k">else</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">            <span class="n">y</span> <span class="o">=</span> <span class="n">l2</span><span class="o">.</span><span class="n">val</span> <span class="k">if</span> <span class="n">l2</span> <span class="k">else</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">            <span class="n">_sum</span> <span class="o">=</span> <span class="n">carry</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="n">y</span>
+</span></span><span class="line"><span class="ln">16</span><span class="cl">
+</span></span><span class="line"><span class="ln">17</span><span class="cl">            <span class="n">carry</span> <span class="o">=</span> <span class="n">_sum</span> <span class="o">//</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="ln">18</span><span class="cl">            <span class="n">current</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="n">ListNode</span><span class="p">(</span><span class="n">_sum</span> <span class="o">%</span> <span class="mi">10</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">19</span><span class="cl">
+</span></span><span class="line"><span class="ln">20</span><span class="cl">            <span class="k">if</span> <span class="n">l1</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln">21</span><span class="cl">                <span class="n">l1</span> <span class="o">=</span> <span class="n">l1</span><span class="o">.</span><span class="n">next</span>
+</span></span><span class="line"><span class="ln">22</span><span class="cl">            <span class="k">if</span> <span class="n">l2</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln">23</span><span class="cl">                <span class="n">l2</span> <span class="o">=</span> <span class="n">l2</span><span class="o">.</span><span class="n">next</span>
+</span></span><span class="line"><span class="ln">24</span><span class="cl">            <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">next</span>
+</span></span><span class="line"><span class="ln">25</span><span class="cl">
+</span></span><span class="line"><span class="ln">26</span><span class="cl">        <span class="k">if</span> <span class="n">carry</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+</span></span><span class="line"><span class="ln">27</span><span class="cl">            <span class="n">current</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="n">ListNode</span><span class="p">(</span><span class="n">carry</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">28</span><span class="cl">
+</span></span><span class="line"><span class="ln">29</span><span class="cl">        <span class="k">return</span> <span class="n">dummy_head</span><span class="o">.</span><span class="n">next</span></span></span></code></pre></div></figure><h4 id="9-python-程式碼說明python-code-explanation">9. Python 程式碼說明（Python Code Explanation）</h4>
 <p>這是 Python 的解法，和 C# 解法類似。我們使用了 ListNode 類別來表示連結串列中的節點，並實現了 <strong><code>addTwoNumbers</code></strong> 方法來執行加法操作和進位處理。</p>
 <ul>
 <li>我們建立一個 dummy_head 作為結果連結串列的虛擬頭節點。</li>
@@ -340,194 +359,176 @@
 <li>最終，我們返回 dummy_head 的下一個節點，即最終的結果連結串列。</li>
 </ul>
 <h4 id="10-python-單元測試python-unit-tests">10. Python 單元測試（Python Unit Tests）</h4>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 1</span><span>namespace UnitTestDay2_AddTwoNumbers<span style="color:#555">.</span>Tests
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 2</span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 3</span><span>    [TestClass()]
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 4</span><span>    public <span style="color:#069;font-weight:bold">class</span> <span style="color:#0a8;font-weight:bold">SolutionTests</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 5</span><span>    {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 6</span><span>        private Solution UT <span style="color:#555">=</span> new Solution();
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 7</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 8</span><span>        [TestMethod()]
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f"> 9</span><span>        public void Test1()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">10</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">11</span><span>            <span style="color:#555">//</span> Arrange
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">12</span><span>            ListNode l1 <span style="color:#555">=</span> CreateLinkedList( <span style="color:#f60">2</span>, <span style="color:#f60">4</span>, <span style="color:#f60">3</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">13</span><span>            ListNode l2 <span style="color:#555">=</span> CreateLinkedList( <span style="color:#f60">5</span>, <span style="color:#f60">6</span>, <span style="color:#f60">4</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">14</span><span>            ListNode expected <span style="color:#555">=</span> CreateLinkedList( <span style="color:#f60">7</span>, <span style="color:#f60">0</span>, <span style="color:#f60">8</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">15</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">16</span><span>            <span style="color:#555">//</span> Act
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">17</span><span>            ListNode result <span style="color:#555">=</span> UT<span style="color:#555">.</span>AddTwoNumbers( l1, l2 );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">18</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">19</span><span>            <span style="color:#555">//</span> Assert
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">20</span><span>            Assert<span style="color:#555">.</span>IsTrue( CompareLinkedLists( expected, result ) );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">21</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">22</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">23</span><span>        [TestMethod()]
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">24</span><span>        public void Test2()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">25</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">26</span><span>            <span style="color:#555">//</span> Arrange
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">27</span><span>            ListNode l1 <span style="color:#555">=</span> CreateLinkedList( <span style="color:#f60">0</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">28</span><span>            ListNode l2 <span style="color:#555">=</span> CreateLinkedList( <span style="color:#f60">0</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">29</span><span>            ListNode expected <span style="color:#555">=</span> CreateLinkedList( <span style="color:#f60">0</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">30</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">31</span><span>            <span style="color:#555">//</span> Act
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">32</span><span>            ListNode result <span style="color:#555">=</span> UT<span style="color:#555">.</span>AddTwoNumbers( l1, l2 );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">33</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">34</span><span>            <span style="color:#555">//</span> Assert
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">35</span><span>            Assert<span style="color:#555">.</span>IsTrue( CompareLinkedLists( expected, result ) );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">36</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">37</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">38</span><span>        [TestMethod()]
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">39</span><span>        public void Test3()
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">40</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">41</span><span>            <span style="color:#555">//</span> Arrange
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">42</span><span>            ListNode l1 <span style="color:#555">=</span> CreateLinkedList( <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">43</span><span>            ListNode l2 <span style="color:#555">=</span> CreateLinkedList( <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">44</span><span>            ListNode expected <span style="color:#555">=</span> CreateLinkedList( <span style="color:#f60">8</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">9</span>, <span style="color:#f60">0</span>, <span style="color:#f60">0</span>, <span style="color:#f60">0</span>, <span style="color:#f60">1</span> );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">45</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">46</span><span>            <span style="color:#555">//</span> Act
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">47</span><span>            ListNode result <span style="color:#555">=</span> UT<span style="color:#555">.</span>AddTwoNumbers( l1, l2 );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">48</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">49</span><span>            <span style="color:#555">//</span> Assert
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">50</span><span>            Assert<span style="color:#555">.</span>IsTrue( CompareLinkedLists( expected, result ) );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">51</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">52</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">53</span><span>        <span style="color:#555">//</span> Helper method to create a linked <span style="color:#366">list</span> <span style="color:#069;font-weight:bold">from</span> <span style="color:#0cf;font-weight:bold">an</span> array of values
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">54</span><span>        private ListNode CreateLinkedList( params <span style="color:#366">int</span>[] values )
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">55</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">56</span><span>            <span style="color:#069;font-weight:bold">if</span> (values <span style="color:#555">==</span> null <span style="color:#555">||</span> values<span style="color:#555">.</span>Length <span style="color:#555">==</span> <span style="color:#f60">0</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">57</span><span>                <span style="color:#069;font-weight:bold">return</span> null;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">58</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">59</span><span>            ListNode head <span style="color:#555">=</span> new ListNode( values[<span style="color:#f60">0</span>] );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">60</span><span>            ListNode current <span style="color:#555">=</span> head;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">61</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">62</span><span>            <span style="color:#069;font-weight:bold">for</span> (<span style="color:#366">int</span> i <span style="color:#555">=</span> <span style="color:#f60">1</span>; i <span style="color:#555">&lt;</span> values<span style="color:#555">.</span>Length; i<span style="color:#555">++</span>)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">63</span><span>            {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">64</span><span>                current<span style="color:#555">.</span>next <span style="color:#555">=</span> new ListNode( values[i] );
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">65</span><span>                current <span style="color:#555">=</span> current<span style="color:#555">.</span>next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">66</span><span>            }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">67</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">68</span><span>            <span style="color:#069;font-weight:bold">return</span> head;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">69</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">70</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">71</span><span>        <span style="color:#555">//</span> Helper function to compare two linked lists
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">72</span><span>        private <span style="color:#366">bool</span> CompareLinkedLists( ListNode list1, ListNode list2 )
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">73</span><span>        {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">74</span><span>            <span style="color:#069;font-weight:bold">while</span> (list1 <span style="color:#555">!=</span> null <span style="color:#555">&amp;&amp;</span> list2 <span style="color:#555">!=</span> null)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">75</span><span>            {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">76</span><span>                <span style="color:#069;font-weight:bold">if</span> (list1<span style="color:#555">.</span>val <span style="color:#555">!=</span> list2<span style="color:#555">.</span>val)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">77</span><span>                {
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">78</span><span>                    <span style="color:#069;font-weight:bold">return</span> false;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">79</span><span>                }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">80</span><span>                list1 <span style="color:#555">=</span> list1<span style="color:#555">.</span>next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">81</span><span>                list2 <span style="color:#555">=</span> list2<span style="color:#555">.</span>next;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">82</span><span>            }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">83</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">84</span><span>            <span style="color:#555">//</span> Check <span style="color:#069;font-weight:bold">if</span> both lists are of equal length
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">85</span><span>            <span style="color:#069;font-weight:bold">return</span> list1 <span style="color:#555">==</span> null <span style="color:#555">&amp;&amp;</span> list2 <span style="color:#555">==</span> null;
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">86</span><span>        }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">87</span><span>    }
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">88</span><span>}
-</span></span></code></pre></div><h4 id="11-總結summary">11. 總結（Summary）</h4>
-<p>這個題目的目的是將兩個以連結串列表示的數相加，並返回結果。總結一下解題技巧，解決這個問題的關鍵在於有效處理進位，並且在兩個連結串列不等長的情況下進行迭代計算，模擬加法的過程。時間複雜度為O(max(N, M))，其中N和M分別是兩個鏈表的長度，空間複雜度為O(max(N, M))，主要是結果鏈表的空間。</p>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="Python">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製Python程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
 
-        </div>
-
-        
-        <div id="disqus_thread"></div>
-<script type="application/javascript">
-    window.disqus_config = function () {
-    
-    
-    
-    };
-    (function() {
-        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
-            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
-            return;
-        }
-        var d = document, s = d.createElement('script'); s.async = true;
-        s.src = '//' + "https-yucheng2007-github-io" + '.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
-      </div>
+</svg>
+<span aria-live="polite"></span>
+      </button>
     </div>
-  </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="n">namespace</span> <span class="n">UnitTestDay2_AddTwoNumbers</span><span class="o">.</span><span class="n">Tests</span>
+</span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 3</span><span class="cl">    <span class="p">[</span><span class="n">TestClass</span><span class="p">()]</span>
+</span></span><span class="line"><span class="ln"> 4</span><span class="cl">    <span class="n">public</span> <span class="k">class</span> <span class="nc">SolutionTests</span>
+</span></span><span class="line"><span class="ln"> 5</span><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="ln"> 6</span><span class="cl">        <span class="n">private</span> <span class="n">Solution</span> <span class="n">UT</span> <span class="o">=</span> <span class="n">new</span> <span class="n">Solution</span><span class="p">();</span>
+</span></span><span class="line"><span class="ln"> 7</span><span class="cl">
+</span></span><span class="line"><span class="ln"> 8</span><span class="cl">        <span class="p">[</span><span class="n">TestMethod</span><span class="p">()]</span>
+</span></span><span class="line"><span class="ln"> 9</span><span class="cl">        <span class="n">public</span> <span class="n">void</span> <span class="n">Test1</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">10</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">11</span><span class="cl">            <span class="o">//</span> <span class="n">Arrange</span>
+</span></span><span class="line"><span class="ln">12</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l1</span> <span class="o">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">13</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l2</span> <span class="o">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">4</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">14</span><span class="cl">            <span class="n">ListNode</span> <span class="n">expected</span> <span class="o">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">15</span><span class="cl">
+</span></span><span class="line"><span class="ln">16</span><span class="cl">            <span class="o">//</span> <span class="n">Act</span>
+</span></span><span class="line"><span class="ln">17</span><span class="cl">            <span class="n">ListNode</span> <span class="n">result</span> <span class="o">=</span> <span class="n">UT</span><span class="o">.</span><span class="n">AddTwoNumbers</span><span class="p">(</span> <span class="n">l1</span><span class="p">,</span> <span class="n">l2</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">18</span><span class="cl">
+</span></span><span class="line"><span class="ln">19</span><span class="cl">            <span class="o">//</span> <span class="n">Assert</span>
+</span></span><span class="line"><span class="ln">20</span><span class="cl">            <span class="n">Assert</span><span class="o">.</span><span class="n">IsTrue</span><span class="p">(</span> <span class="n">CompareLinkedLists</span><span class="p">(</span> <span class="n">expected</span><span class="p">,</span> <span class="n">result</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">21</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">22</span><span class="cl">
+</span></span><span class="line"><span class="ln">23</span><span class="cl">        <span class="p">[</span><span class="n">TestMethod</span><span class="p">()]</span>
+</span></span><span class="line"><span class="ln">24</span><span class="cl">        <span class="n">public</span> <span class="n">void</span> <span class="n">Test2</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">25</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">26</span><span class="cl">            <span class="o">//</span> <span class="n">Arrange</span>
+</span></span><span class="line"><span class="ln">27</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l1</span> <span class="o">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="mi">0</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">28</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l2</span> <span class="o">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="mi">0</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">29</span><span class="cl">            <span class="n">ListNode</span> <span class="n">expected</span> <span class="o">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="mi">0</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">30</span><span class="cl">
+</span></span><span class="line"><span class="ln">31</span><span class="cl">            <span class="o">//</span> <span class="n">Act</span>
+</span></span><span class="line"><span class="ln">32</span><span class="cl">            <span class="n">ListNode</span> <span class="n">result</span> <span class="o">=</span> <span class="n">UT</span><span class="o">.</span><span class="n">AddTwoNumbers</span><span class="p">(</span> <span class="n">l1</span><span class="p">,</span> <span class="n">l2</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">33</span><span class="cl">
+</span></span><span class="line"><span class="ln">34</span><span class="cl">            <span class="o">//</span> <span class="n">Assert</span>
+</span></span><span class="line"><span class="ln">35</span><span class="cl">            <span class="n">Assert</span><span class="o">.</span><span class="n">IsTrue</span><span class="p">(</span> <span class="n">CompareLinkedLists</span><span class="p">(</span> <span class="n">expected</span><span class="p">,</span> <span class="n">result</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">36</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">37</span><span class="cl">
+</span></span><span class="line"><span class="ln">38</span><span class="cl">        <span class="p">[</span><span class="n">TestMethod</span><span class="p">()]</span>
+</span></span><span class="line"><span class="ln">39</span><span class="cl">        <span class="n">public</span> <span class="n">void</span> <span class="n">Test3</span><span class="p">()</span>
+</span></span><span class="line"><span class="ln">40</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">41</span><span class="cl">            <span class="o">//</span> <span class="n">Arrange</span>
+</span></span><span class="line"><span class="ln">42</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l1</span> <span class="o">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">43</span><span class="cl">            <span class="n">ListNode</span> <span class="n">l2</span> <span class="o">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">44</span><span class="cl">            <span class="n">ListNode</span> <span class="n">expected</span> <span class="o">=</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">45</span><span class="cl">
+</span></span><span class="line"><span class="ln">46</span><span class="cl">            <span class="o">//</span> <span class="n">Act</span>
+</span></span><span class="line"><span class="ln">47</span><span class="cl">            <span class="n">ListNode</span> <span class="n">result</span> <span class="o">=</span> <span class="n">UT</span><span class="o">.</span><span class="n">AddTwoNumbers</span><span class="p">(</span> <span class="n">l1</span><span class="p">,</span> <span class="n">l2</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">48</span><span class="cl">
+</span></span><span class="line"><span class="ln">49</span><span class="cl">            <span class="o">//</span> <span class="n">Assert</span>
+</span></span><span class="line"><span class="ln">50</span><span class="cl">            <span class="n">Assert</span><span class="o">.</span><span class="n">IsTrue</span><span class="p">(</span> <span class="n">CompareLinkedLists</span><span class="p">(</span> <span class="n">expected</span><span class="p">,</span> <span class="n">result</span> <span class="p">)</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">51</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">52</span><span class="cl">
+</span></span><span class="line"><span class="ln">53</span><span class="cl">        <span class="o">//</span> <span class="n">Helper</span> <span class="n">method</span> <span class="n">to</span> <span class="n">create</span> <span class="n">a</span> <span class="n">linked</span> <span class="nb">list</span> <span class="kn">from</span> <span class="nn">an</span> <span class="n">array</span> <span class="n">of</span> <span class="n">values</span>
+</span></span><span class="line"><span class="ln">54</span><span class="cl">        <span class="n">private</span> <span class="n">ListNode</span> <span class="n">CreateLinkedList</span><span class="p">(</span> <span class="n">params</span> <span class="nb">int</span><span class="p">[]</span> <span class="n">values</span> <span class="p">)</span>
+</span></span><span class="line"><span class="ln">55</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">56</span><span class="cl">            <span class="k">if</span> <span class="p">(</span><span class="n">values</span> <span class="o">==</span> <span class="n">null</span> <span class="o">||</span> <span class="n">values</span><span class="o">.</span><span class="n">Length</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">57</span><span class="cl">                <span class="k">return</span> <span class="n">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">58</span><span class="cl">
+</span></span><span class="line"><span class="ln">59</span><span class="cl">            <span class="n">ListNode</span> <span class="n">head</span> <span class="o">=</span> <span class="n">new</span> <span class="n">ListNode</span><span class="p">(</span> <span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">60</span><span class="cl">            <span class="n">ListNode</span> <span class="n">current</span> <span class="o">=</span> <span class="n">head</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">61</span><span class="cl">
+</span></span><span class="line"><span class="ln">62</span><span class="cl">            <span class="k">for</span> <span class="p">(</span><span class="nb">int</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">values</span><span class="o">.</span><span class="n">Length</span><span class="p">;</span> <span class="n">i</span><span class="o">++</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">63</span><span class="cl">            <span class="p">{</span>
+</span></span><span class="line"><span class="ln">64</span><span class="cl">                <span class="n">current</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="n">new</span> <span class="n">ListNode</span><span class="p">(</span> <span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="p">);</span>
+</span></span><span class="line"><span class="ln">65</span><span class="cl">                <span class="n">current</span> <span class="o">=</span> <span class="n">current</span><span class="o">.</span><span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">66</span><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="ln">67</span><span class="cl">
+</span></span><span class="line"><span class="ln">68</span><span class="cl">            <span class="k">return</span> <span class="n">head</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">69</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">70</span><span class="cl">
+</span></span><span class="line"><span class="ln">71</span><span class="cl">        <span class="o">//</span> <span class="n">Helper</span> <span class="n">function</span> <span class="n">to</span> <span class="n">compare</span> <span class="n">two</span> <span class="n">linked</span> <span class="n">lists</span>
+</span></span><span class="line"><span class="ln">72</span><span class="cl">        <span class="n">private</span> <span class="nb">bool</span> <span class="n">CompareLinkedLists</span><span class="p">(</span> <span class="n">ListNode</span> <span class="n">list1</span><span class="p">,</span> <span class="n">ListNode</span> <span class="n">list2</span> <span class="p">)</span>
+</span></span><span class="line"><span class="ln">73</span><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="ln">74</span><span class="cl">            <span class="k">while</span> <span class="p">(</span><span class="n">list1</span> <span class="o">!=</span> <span class="n">null</span> <span class="o">&amp;&amp;</span> <span class="n">list2</span> <span class="o">!=</span> <span class="n">null</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">75</span><span class="cl">            <span class="p">{</span>
+</span></span><span class="line"><span class="ln">76</span><span class="cl">                <span class="k">if</span> <span class="p">(</span><span class="n">list1</span><span class="o">.</span><span class="n">val</span> <span class="o">!=</span> <span class="n">list2</span><span class="o">.</span><span class="n">val</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">77</span><span class="cl">                <span class="p">{</span>
+</span></span><span class="line"><span class="ln">78</span><span class="cl">                    <span class="k">return</span> <span class="n">false</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">79</span><span class="cl">                <span class="p">}</span>
+</span></span><span class="line"><span class="ln">80</span><span class="cl">                <span class="n">list1</span> <span class="o">=</span> <span class="n">list1</span><span class="o">.</span><span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">81</span><span class="cl">                <span class="n">list2</span> <span class="o">=</span> <span class="n">list2</span><span class="o">.</span><span class="n">next</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">82</span><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="ln">83</span><span class="cl">
+</span></span><span class="line"><span class="ln">84</span><span class="cl">            <span class="o">//</span> <span class="n">Check</span> <span class="k">if</span> <span class="n">both</span> <span class="n">lists</span> <span class="n">are</span> <span class="n">of</span> <span class="n">equal</span> <span class="n">length</span>
+</span></span><span class="line"><span class="ln">85</span><span class="cl">            <span class="k">return</span> <span class="n">list1</span> <span class="o">==</span> <span class="n">null</span> <span class="o">&amp;&amp;</span> <span class="n">list2</span> <span class="o">==</span> <span class="n">null</span><span class="p">;</span>
+</span></span><span class="line"><span class="ln">86</span><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="ln">87</span><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="ln">88</span><span class="cl"><span class="p">}</span></span></span></code></pre></div></figure><h4 id="11-總結summary">11. 總結（Summary）</h4>
+<p>這個題目的目的是將兩個以連結串列表示的數相加，並返回結果。總結一下解題技巧，解決這個問題的關鍵在於有效處理進位，並且在兩個連結串列不等長的情況下進行迭代計算，模擬加法的過程。時間複雜度為O(max(N, M))，其中N和M分別是兩個鏈表的長度，空間複雜度為O(max(N, M))，主要是結果鏈表的空間。</p>
 </section>
+<aside id="legacy-comments" style="margin-block:2rem"><button class="jr-btn" type="button" id="jj-old-comments" aria-controls="disqus_thread">查看舊版留言（Disqus）</button><div id="disqus_thread"></div></aside><script defer src="/jj/disqus.js"></script><div class="storyFoot"><a href="/blog/" data-return>返回列表</a><a href="#main">回到文章開頭 ↑</a></div>
 
->
-
-<script>
-  var indexURL = "https://yucheng2007.github.io/index.json"
-</script>
-
-<!-- JS Plugins -->
-
-<script src="https://yucheng2007.github.io/plugins/jQuery/jquery.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/bootstrap/bootstrap.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/slick/slick.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/venobox/venobox.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/fuse.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/mark.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/search.js"></script>
-
-<!-- Main Script -->
-
-<script src="https://yucheng2007.github.io/js/script.min.js"></script>
-
-
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.2.1/js.cookie.min.js"></script>
-<div id="js-cookie-box" class="cookie-box cookie-box-hide">
-  This site uses cookies. By continuing to use this website, you agree to their use. <span id="js-cookie-button"
-    class="btn btn-sm btn-primary ml-2">I Accept</span>
+<section class="related"><h2>延伸閱讀</h2>
+<article class="item" data-path="/blog/leetcode_004/" data-year="2024" data-tags="" data-category="LeetCode">
+  <a class="thumb" href="/blog/leetcode_004/" tabindex="-1" aria-label="LeetCode #4 Median of Two Sorted Arrays">
+  <span class="codeart">&lt;/&gt; LeetCode</span></a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/leetcode/">LeetCode</a><time datetime="2024-07-31">2024.07.31</time><span>10 分鐘</span>
 </div>
-<script>
-  (function ($) {
-    const cookieBox = document.getElementById('js-cookie-box');
-    const cookieButton = document.getElementById('js-cookie-button');
-    if (!Cookies.get('cookie-box')) {
-      cookieBox.classList.remove('cookie-box-hide');
-      cookieButton.onclick = function () {
-        Cookies.set('cookie-box', true, {
-          expires:  2 
-    });
-    cookieBox.classList.add('cookie-box-hide');
-  };
-		}
-	}) (jQuery);
-</script>
+  <h3><a href="/blog/leetcode_004/" title="LeetCode #4 Median of Two Sorted Arrays">LeetCode #4 Median of Two Sorted Arrays</a></h3><p>Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays. The overall run time complexity should be O(log (m&#43;n)).</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/leetcode_004/" aria-pressed="false" aria-label="收藏 LeetCode #4 Median of Two Sorted Arrays" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
+</svg>
+</button>
 
-<style>
-  .cookie-box {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    text-align: center;
-    z-index: 9999;
-    padding: 1rem 2rem;
-    background: rgb(71, 71, 71);
-    transition: all .75s cubic-bezier(.19, 1, .22, 1);
-    color: #fdfdfd;
-  }
+</article>
 
-  .cookie-box-hide {
-    display: none;
-  }
-</style>
-</body>
+<article class="item" data-path="/blog/leetcode_003/" data-year="2024" data-tags="" data-category="LeetCode">
+  <a class="thumb" href="/blog/leetcode_003/" tabindex="-1" aria-label="LeetCode #3 Longest Substring Without Repeating Characters">
+  <span class="codeart">&lt;/&gt; LeetCode</span></a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/leetcode/">LeetCode</a><time datetime="2024-01-11">2024.01.11</time><span>8 分鐘</span>
+</div>
+  <h3><a href="/blog/leetcode_003/" title="LeetCode #3 Longest Substring Without Repeating Characters">LeetCode #3 Longest Substring Without Repeating Characters</a></h3><p>Given a string s, find the length of the longest substring without repeating characters.</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/leetcode_003/" aria-pressed="false" aria-label="收藏 LeetCode #3 Longest Substring Without Repeating Characters" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-</html>
+</svg>
+</button>
+
+</article>
+
+<article class="item" data-path="/blog/leetcode_001/" data-year="2023" data-tags="" data-category="LeetCode">
+  <a class="thumb" href="/blog/leetcode_001/" tabindex="-1" aria-label="LeetCode #1 Two Sum">
+  <span class="codeart">&lt;/&gt; LeetCode</span></a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/leetcode/">LeetCode</a><time datetime="2023-10-13">2023.10.13</time><span>11 分鐘</span>
+</div>
+  <h3><a href="/blog/leetcode_001/" title="LeetCode #1 Two Sum">LeetCode #1 Two Sum</a></h3><p>給定一個整數陣列 nums 和一個整數 target，返回兩個數字的索引，這兩個數字的和等於 target。</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/leetcode_001/" aria-pressed="false" aria-label="收藏 LeetCode #1 Two Sum" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+
+</article>
+</section>
+</article><aside class="toc"><h2>本文目錄</h2><nav aria-label="本文目錄"></nav><a class="tocEnd" href="/books/">閱讀書櫃 ›</a></aside></div>
+</main>
+<footer><div class="wrap foot"><a class="brand" lang="en" href="/"><img src="/jj/mark.svg" width="40" height="40" alt="">JJ’s Blog</a><span>閱讀、技術與生活筆記</span><nav><a href="/about/">關於 JJ</a><a href="/contact/">聯絡 JJ</a><a href="/index.xml">RSS</a></nav></div></footer>
+<dialog id="finder" aria-label="搜尋文章"><form id="search-form" action="/search/"><label for="find">搜尋文章</label><button type="button" data-close aria-label="關閉搜尋"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button><input id="find" name="q" type="search" placeholder="輸入書名、主題或內文" autocomplete="off" maxlength="120"></form><div id="hits" aria-live="polite"></div></dialog>
+<dialog id="zoom" aria-label="放大圖片"><div class="zoomBar"><button data-size>放大圖片</button><button data-close aria-label="關閉圖片"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button></div><div class="canvas"></div></dialog>
+<div id="live" role="status" aria-live="polite"></div><button id="up" class="iconbtn" aria-label="回到頂端" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 14 7-7 7 7"/>
+
+</svg>
+</button>
+</body></html>
