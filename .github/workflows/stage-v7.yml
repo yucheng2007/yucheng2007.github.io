@@ -1,0 +1,39 @@
+name: Verify V7 production tree
+on:
+  push:
+    branches: [v7-stage-4ffcbab]
+    paths: ['.github/workflows/stage-v7.yml', '.release/**']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 2
+      - name: Assemble public files on staging branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          old=61dc10c6def3ebf44ff1768c54bb92be786f71d0
+          preview=d689961d6ebd4125e0d1abea83ca8c5cb58ada52
+          test "$(git rev-parse HEAD^)" = "$old"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$old"
+          git fetch --depth=1 --no-tags https://github.com/yucheng2007/jj-blog-v7.git "$preview"
+          test "$(git rev-parse FETCH_HEAD^{tree})" = "c6de41642b745226a4a21c961491532fd1daa57e"
+          git read-tree "$preview"
+          gzip -dc .release/root.patch.gz | git apply --cached --unidiff-zero --whitespace=nowarn -
+          python3 -c 'import json,sys; sys.stdout.buffer.write(b"".join(s.encode()+b"\0" for s in json.load(open(".release/historical.json"))))' |
+            git --literal-pathspecs restore --staged --source="$old" --pathspec-from-file=- --pathspec-file-nul
+          blob=$(git show :admin/index.html | sed 's|sha256-BY2UrpoXgGFffcnTdG6OamfLffnh2jQaNjDUT6fvoAQ=|sha256-3EmHVej/eiGkNddlsoSIl1e7mXZbCdRwa1lfS9h3CiQ=|' | git hash-object -w --stdin)
+          git update-index --cacheinfo 100644 "$blob" admin/index.html
+          tree=$(git write-tree)
+          echo "Release tree $tree"
+          test "$tree" = "eb3bc9bb3aaffd974b9290f1c177754a4be2bae5"
+          git diff --shortstat "$old" "$tree"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          candidate=$(git commit-tree "$tree" -p "$old" -m 'Verify V7 staging files against Hugo output')
+          git push origin "$candidate:refs/heads/v7-verified-4ffcbab"
