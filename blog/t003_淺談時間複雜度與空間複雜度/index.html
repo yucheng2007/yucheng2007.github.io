@@ -1,130 +1,71 @@
-<!DOCTYPE html>
-<html lang="zh-tw"><head>
-  <meta charset="utf-8">
-  <title>JJ&#39;s Blog</title>
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdfcf9">
 
-  <!-- mobile responsive meta -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description"
-    content="時間複雜度和空間複雜度是評估演算法效率的重要工具。">
-  
-  <meta name="author" content="JJ.Chang">
-  
+<meta name="generator" content="Hugo 0.117.0">
 
-  
-  <meta name="theme-name" content="liva-hugo" />
 
-  <meta name="generator" content="Hugo 0.117.0">
+<title>淺談時間複雜度與空間複雜度 Time &amp; Space Complexity｜JJ’s Blog</title>
+<link rel="canonical" href="https://yucheng2007.github.io/blog/t003_%E6%B7%BA%E8%AB%87%E6%99%82%E9%96%93%E8%A4%87%E9%9B%9C%E5%BA%A6%E8%88%87%E7%A9%BA%E9%96%93%E8%A4%87%E9%9B%9C%E5%BA%A6/">
+<meta name="description" content="時間複雜度和空間複雜度是評估演算法效率的重要工具。">
+<meta property="og:site_name" content="JJ’s Blog"><meta property="og:title" content="淺談時間複雜度與空間複雜度 Time &amp; Space Complexity">
+<meta property="og:description" content="時間複雜度和空間複雜度是評估演算法效率的重要工具。"><meta property="og:url" content="https://yucheng2007.github.io/blog/t003_%E6%B7%BA%E8%AB%87%E6%99%82%E9%96%93%E8%A4%87%E9%9B%9C%E5%BA%A6%E8%88%87%E7%A9%BA%E9%96%93%E8%A4%87%E9%9B%9C%E5%BA%A6/">
+<meta property="og:image" content="https://yucheng2007.github.io/jj/images/covers/122.webp">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="JJ’s Blog" href="/index.xml">
+<link rel="icon" href="/jj/mark.svg"><link rel="stylesheet" href="/jj/style.css">
+<link rel="stylesheet" href="/jj/code.min.e4f92ed8fe4e6c2912600908f257b86b4f6da2d60615272329f759be3b088a20.css">
+<script defer src="/jj/code.d9457367e54e290b783c3f161f2611cda7f2524fb83035d0e0db26f88e81a676.js"></script>
+<script defer src="/jj/site.js"></script>
+<script defer src="/jj/ga.js"></script>
+</head>
+<body data-section="blog" data-kind="page">
+<a class="skip" href="#main">直接看內容</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" lang="en" href="/" aria-label="JJ’s Blog 首頁"><img src="/jj/mark.svg" width="43" height="40" alt="">JJ’s Blog</a>
+<nav aria-label="主選單">
+<a href="/">首頁</a>
+<a href="/books/">閱讀書櫃</a>
+<a href="/blog/" aria-current="page">全部文章</a>
+<a href="/about/">關於 JJ</a>
+</nav>
+<div class="quick"><a class="searchBtn" href="/search/" data-search aria-label="搜尋文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.3 5.3"/>
 
-  <!-- plugins -->
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/bootstrap/bootstrap.min.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/slick/slick.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/themify-icons/themify-icons.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/venobox/venobox.css ">
-  
+</svg>
+<span>搜尋文章</span><kbd>/</kbd></a><a class="iconbtn" href="/saved/" aria-label="我的收藏"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-  <!-- Main Stylesheet -->
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/scss/style.min.css" media="screen">
+</svg>
+<i hidden></i></a></div>
+</div><div id="progress"></div></header>
 
-  <!--Favicon-->
-  <link rel="shortcut icon" href="https://yucheng2007.github.io/images/favicon.png " type="image/x-icon">
-  <link rel="icon" href="https://yucheng2007.github.io/images/favicon.png " type="image/x-icon">
+<main id="main">
 
-  
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-49V7315XN5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+<div class="wrap story"><article><div class="bread"><a data-return href="/blog/">返回文章列表</a><span> / </span><a class="category" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a></div>
+<h1>淺談時間複雜度與空間複雜度 Time &amp; Space Complexity</h1>
+<div class="storyMeta"><div class="byline"><time datetime="2023-10-19">2023.10.19</time><span>3 分鐘</span>
+</div><div class="storyTools"><button data-font="-1" aria-label="縮小文字">A−</button><button data-font="1" aria-label="放大文字">A+</button><button class="save iconbtn" type="button" data-save="/blog/t003_%E6%B7%BA%E8%AB%87%E6%99%82%E9%96%93%E8%A4%87%E9%9B%9C%E5%BA%A6%E8%88%87%E7%A9%BA%E9%96%93%E8%A4%87%E9%9B%9C%E5%BA%A6/" aria-pressed="false" aria-label="收藏 淺談時間複雜度與空間複雜度 Time &amp; Space Complexity" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-    gtag('config', 'G-49V7315XN5');
-  </script>
-</head><body>
-<!-- preloader start -->
-<div class="preloader">
-  
-</div>
-<!-- preloader end -->
-<!-- navigation -->
-<header class="navigation">
-  <div class="container">
-    
-    <nav class="navbar navbar-expand-lg navbar-white bg-transparent border-bottom pl-0">
-      <a class="navbar-brand" href="https://yucheng2007.github.io">
-        <span class="text-body">JJ's Blog</span>
-      </a>
+</svg>
+</button>
+<button data-copy aria-label="複製文章網址"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
 
-      <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation">
-        <i class="ti-menu"></i>
-      </button>
+</svg>
+</button></div></div>
+<p class="intro">時間複雜度和空間複雜度是評估演算法效率的重要工具。</p>
+<details class="mobileToc" hidden><summary>本文目錄</summary><nav></nav></details>
+<button class="mainPhoto" data-picture aria-label="放大文章封面"><img src="/jj/images/covers/122.webp" alt="淺談時間複雜度與空間複雜度 Time &amp; Space Complexity"><i><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.3 5.3"/>
 
-      <div class="collapse navbar-collapse text-center" id="navigation">
-        
-        <div style="flex: 1;"></div>
-
-        <ul class="navbar-nav">
-           
-          
-          <li class="nav-item"> 
-            <a class="nav-link" href="https://yucheng2007.github.io/blog/">Blog</a>
-          </li>
-          
-           
-          
-          <li class="nav-item"> 
-            <a class="nav-link" href="https://yucheng2007.github.io/about/">About</a>
-          </li>
-          
-          
-        </ul>
-
-        
-        <!-- search -->
-        <div class="search pl-lg-4">
-          <button id="searchOpen" class="search-btn"><i class="ti-search"></i></button>
-          <div class="search-wrapper">
-            <form action="https://yucheng2007.github.io//search" class="h-100">
-              <input class="search-box px-4" id="search-query" name="s" type="search" placeholder="Type & Hit Enter...">
-            </form>
-            <button id="searchClose" class="search-close"><i class="ti-close text-dark"></i></button>
-          </div>
-        </div>
-        
-
-        
-      </div>
-    </nav>
-  </div>
-</header>
-<!-- /navigation -->
-
-<section class="section-sm">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-10 mx-auto">
-        <h2>淺談時間複雜度與空間複雜度 Time &amp; Space Complexity</h2>
-        <div class="mb-3 post-meta">
-          <span>By JJ.Chang</span>
-          
-          <span class="border-bottom border-primary px-2 mx-1"></span>
-          <span>2023-10-19</span>
-          
-          <span class="border-bottom border-primary px-2 mx-1"></span>
-          
-          <a href="/categories/%e8%bb%9f%e9%ab%94%e9%96%8b%e7%99%bc%e7%ad%86%e8%a8%98" class="text-primary">軟體開發筆記</a>
-          
-        </div>
-        
-        <img src="https://yucheng2007.github.io/images/post/tech/tech_003_01.png" class="img-fluid w-100 mb-4" alt="淺談時間複雜度與空間複雜度 Time &amp; Space Complexity">
-        
-        <hr class="my-4" style="border-color: lightgray; border-width: 2px; border-style: solid; font-weight: bold;">
-        <div class="content mb-5">
-          <p>最近在刷LeetCode，剛好科普一下「<strong>時間複雜度（Time Complexity）</strong>」與「<strong>空間複雜度（Space Complexity）</strong>」。</p>
+</svg>
+</i></button>
+<section class="prose"><p>最近在刷LeetCode，剛好科普一下「<strong>時間複雜度（Time Complexity）</strong>」與「<strong>空間複雜度（Space Complexity）</strong>」。</p>
 <p>在軟體開發和演算法設計中，我們經常需要評估演算法的效率。其中，「時間複雜度」和「空間複雜度」是兩個關鍵概念，對於評估算法性能至關重要。本篇技術分享將淺顯易懂地介紹這兩個概念，並以Python為例進行示範。</p>
 <h4 id="時間複雜度-time-complexity">時間複雜度 Time Complexity</h4>
 <blockquote>
@@ -141,16 +82,36 @@
 </ul>
 <p>舉例來說，如果一個算法的時間複雜度為O(n)，當輸入數據增加一倍時，執行時間也會增加一倍。</p>
 <p>以下是一個簡單的Python範例，計算n個數字的總和：</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Python" data-lang="Python"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#069;font-weight:bold">def</span> <span style="color:#c0f">calculate_sum</span>(n):
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>    total_sum <span style="color:#555">=</span> <span style="color:#f60">0</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>    <span style="color:#069;font-weight:bold">for</span> i <span style="color:#000;font-weight:bold">in</span> <span style="color:#366">range</span>(<span style="color:#f60">1</span>, n<span style="color:#555">+</span><span style="color:#f60">1</span>):
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>        total_sum <span style="color:#555">+=</span> i
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>    <span style="color:#069;font-weight:bold">return</span> total_sum
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">7</span><span>n <span style="color:#555">=</span> <span style="color:#f60">10</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">8</span><span>result <span style="color:#555">=</span> calculate_sum(n)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">9</span><span><span style="color:#366">print</span>(<span style="color:#c30">&#34;Sum of first&#34;</span>, n, <span style="color:#c30">&#34;numbers:&#34;</span>, result)
-</span></span></code></pre></div><p>在這個例子中，因為它包含一個for迴圈，迴圈的次數與n成正比，計算總和的循環執行了n次，因此時間複雜度為O(n)。</p>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="Python">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製Python程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-Python" data-lang="Python"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">def</span> <span class="nf">calculate_sum</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">    <span class="n">total_sum</span> <span class="o">=</span> <span class="mi">0</span>
+</span></span><span class="line"><span class="ln">3</span><span class="cl">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+</span></span><span class="line"><span class="ln">4</span><span class="cl">        <span class="n">total_sum</span> <span class="o">+=</span> <span class="n">i</span>
+</span></span><span class="line"><span class="ln">5</span><span class="cl">    <span class="k">return</span> <span class="n">total_sum</span>
+</span></span><span class="line"><span class="ln">6</span><span class="cl">
+</span></span><span class="line"><span class="ln">7</span><span class="cl"><span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="ln">8</span><span class="cl"><span class="n">result</span> <span class="o">=</span> <span class="n">calculate_sum</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">9</span><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s2">&#34;Sum of first&#34;</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">&#34;numbers:&#34;</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span></span></span></code></pre></div></figure><p>在這個例子中，因為它包含一個for迴圈，迴圈的次數與n成正比，計算總和的循環執行了n次，因此時間複雜度為O(n)。</p>
 <h4 id="空間複雜度-space-complexity">空間複雜度 Space Complexity</h4>
 <blockquote>
 <p>簡單的來說就是，<strong>電腦執行演算法所需要耗費的空間 ( 記憶體 ) 成本</strong>。</p>
@@ -164,115 +125,100 @@
 <li><strong>O(log n)</strong>：對數空間複雜度，常見於遞歸算法中的深度。</li>
 </ul>
 <p>我們一樣以計算n個數字的總和為例：</p>
-<div class="highlight"><pre tabindex="0" style="background-color:#f0f3f3;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Python" data-lang="Python"><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">1</span><span><span style="color:#069;font-weight:bold">def</span> <span style="color:#c0f">calculate_sum</span>(n):
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">2</span><span>    <span style="color:#069;font-weight:bold">return</span> n <span style="color:#555">*</span> (n <span style="color:#555">+</span> <span style="color:#f60">1</span>) <span style="color:#555">//</span> <span style="color:#f60">2</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">3</span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">4</span><span>n <span style="color:#555">=</span> <span style="color:#f60">10</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">5</span><span>result <span style="color:#555">=</span> calculate_sum(n)
-</span></span><span style="display:flex;"><span style="white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f">6</span><span><span style="color:#366">print</span>(<span style="color:#c30">&#34;Sum of first&#34;</span>, n, <span style="color:#c30">&#34;numbers:&#34;</span>, result)
-</span></span></code></pre></div><p>這個算法的空間複雜度是O(1)，因為它只使用了一個變數來存儲總和，與輸入大小無關。</p>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="Python">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製Python程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-Python" data-lang="Python"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">def</span> <span class="nf">calculate_sum</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+</span></span><span class="line"><span class="ln">2</span><span class="cl">    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+</span></span><span class="line"><span class="ln">3</span><span class="cl">
+</span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>
+</span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="n">result</span> <span class="o">=</span> <span class="n">calculate_sum</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="s2">&#34;Sum of first&#34;</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">&#34;numbers:&#34;</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span></span></span></code></pre></div></figure><p>這個算法的空間複雜度是O(1)，因為它只使用了一個變數來存儲總和，與輸入大小無關。</p>
 <h4 id="總結">總結</h4>
 <p>時間複雜度和空間複雜度是評估演算法效率的重要工具，對於LeetCode解題也至關重要。我們應該充分了解這兩個概念，並在解題時考慮最優解，這將有助於我們在演算法的世界中取得更大的成就。</p>
 <h4 id="解釋完時間複雜度與空間複雜度後那對於leetcode刷題上會有什麼幫助呢">解釋完時間複雜度與空間複雜度後，那對於LeetCode刷題上會有什麼幫助呢？</h4>
 <p>在刷LeetCode時，有時光搞懂問題需求並轉換成程式語言就搞很久了，通常第一版效率都是最直觀的解法，而部分的LeetCode題目也要求我們考慮節省空間，尤其是在面對大數據集時。尋找具有較低空間複雜度的解決方案至關重要。</p>
-
-        </div>
-
-        
-        <div id="disqus_thread"></div>
-<script type="application/javascript">
-    window.disqus_config = function () {
-    
-    
-    
-    };
-    (function() {
-        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
-            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
-            return;
-        }
-        var d = document, s = d.createElement('script'); s.async = true;
-        s.src = '//' + "https-yucheng2007-github-io" + '.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
-      </div>
-    </div>
-  </div>
 </section>
+<aside id="legacy-comments" style="margin-block:2rem"><button class="jr-btn" type="button" id="jj-old-comments" aria-controls="disqus_thread">查看舊版留言（Disqus）</button><div id="disqus_thread"></div></aside><script defer src="/jj/disqus.js"></script><div class="storyFoot"><a href="/blog/" data-return>返回列表</a><a href="#main">回到文章開頭 ↑</a></div>
 
->
-
-<script>
-  var indexURL = "https://yucheng2007.github.io/index.json"
-</script>
-
-<!-- JS Plugins -->
-
-<script src="https://yucheng2007.github.io/plugins/jQuery/jquery.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/bootstrap/bootstrap.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/slick/slick.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/venobox/venobox.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/fuse.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/mark.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/search.js"></script>
-
-<!-- Main Script -->
-
-<script src="https://yucheng2007.github.io/js/script.min.js"></script>
-
-
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.2.1/js.cookie.min.js"></script>
-<div id="js-cookie-box" class="cookie-box cookie-box-hide">
-  This site uses cookies. By continuing to use this website, you agree to their use. <span id="js-cookie-button"
-    class="btn btn-sm btn-primary ml-2">I Accept</span>
+<section class="related"><h2>延伸閱讀</h2>
+<article class="item" data-path="/blog/t010_21_lessons_from_14_years_at_google/" data-year="2026" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/blog/t010_21_lessons_from_14_years_at_google/" tabindex="-1" aria-label="Google 資深工程師的 21 條守則：寫程式之外的修煉">
+  <img src="/jj/images/covers/25.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2026-01-07">2026.01.07</time><span>7 分鐘</span>
 </div>
-<script>
-  (function ($) {
-    const cookieBox = document.getElementById('js-cookie-box');
-    const cookieButton = document.getElementById('js-cookie-button');
-    if (!Cookies.get('cookie-box')) {
-      cookieBox.classList.remove('cookie-box-hide');
-      cookieButton.onclick = function () {
-        Cookies.set('cookie-box', true, {
-          expires:  2 
-    });
-    cookieBox.classList.add('cookie-box-hide');
-  };
-		}
-	}) (jQuery);
-</script>
+  <h3><a href="/blog/t010_21_lessons_from_14_years_at_google/" title="Google 資深工程師的 21 條守則：寫程式之外的修煉">Google 資深工程師的 21 條守則：寫程式之外的修煉</a></h3><p>當你專注於可控之事，並清楚知道自己正在用時間交換什麼，每一個選擇就不再是被動，而是刻意的人生決定。</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/t010_21_lessons_from_14_years_at_google/" aria-pressed="false" aria-label="收藏 Google 資深工程師的 21 條守則：寫程式之外的修煉" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
+</svg>
+</button>
 
-<style>
-  .cookie-box {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    text-align: center;
-    z-index: 9999;
-    padding: 1rem 2rem;
-    background: rgb(71, 71, 71);
-    transition: all .75s cubic-bezier(.19, 1, .22, 1);
-    color: #fdfdfd;
-  }
+</article>
 
-  .cookie-box-hide {
-    display: none;
-  }
-</style>
-</body>
+<article class="item" data-path="/blog/t009_gemini_certification_for_educators/" data-year="2025" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/blog/t009_gemini_certification_for_educators/" tabindex="-1" aria-label="Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得">
+  <img src="/jj/images/covers/36.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2025-09-15">2025.09.15</time><span>5 分鐘</span>
+</div>
+  <h3><a href="/blog/t009_gemini_certification_for_educators/" title="Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得">Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得</a></h3><p>AI 的價值，不在於取代老師，而在於賦予老師更強大的力量。</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/t009_gemini_certification_for_educators/" aria-pressed="false" aria-label="收藏 Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-</html>
+</svg>
+</button>
+
+</article>
+
+<article class="item" data-path="/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" data-year="2025" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" tabindex="-1" aria-label="Git 版本控管工具：SourceTree 介紹">
+  <img src="/jj/images/covers/53.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2025-04-02">2025.04.02</time><span>7 分鐘</span>
+</div>
+  <h3><a href="/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" title="Git 版本控管工具：SourceTree 介紹">Git 版本控管工具：SourceTree 介紹</a></h3><p>從 SVN 到 TortoiseGit，再到 SourceTree，真正的轉變不是工具，而是開發思維的進化。</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" aria-pressed="false" aria-label="收藏 Git 版本控管工具：SourceTree 介紹" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+
+</article>
+</section>
+</article><aside class="toc"><h2>本文目錄</h2><nav aria-label="本文目錄"></nav><a class="tocEnd" href="/books/">閱讀書櫃 ›</a></aside></div>
+</main>
+<footer><div class="wrap foot"><a class="brand" lang="en" href="/"><img src="/jj/mark.svg" width="40" height="40" alt="">JJ’s Blog</a><span>閱讀、技術與生活筆記</span><nav><a href="/about/">關於 JJ</a><a href="/contact/">聯絡 JJ</a><a href="/index.xml">RSS</a></nav></div></footer>
+<dialog id="finder" aria-label="搜尋文章"><form id="search-form" action="/search/"><label for="find">搜尋文章</label><button type="button" data-close aria-label="關閉搜尋"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button><input id="find" name="q" type="search" placeholder="輸入書名、主題或內文" autocomplete="off" maxlength="120"></form><div id="hits" aria-live="polite"></div></dialog>
+<dialog id="zoom" aria-label="放大圖片"><div class="zoomBar"><button data-size>放大圖片</button><button data-close aria-label="關閉圖片"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button></div><div class="canvas"></div></dialog>
+<div id="live" role="status" aria-live="polite"></div><button id="up" class="iconbtn" aria-label="回到頂端" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 14 7-7 7 7"/>
+
+</svg>
+</button>
+</body></html>

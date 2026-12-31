@@ -1,148 +1,114 @@
-<!DOCTYPE html>
-<html lang="zh-tw"><head>
-  <meta charset="utf-8">
-  <title>JJ&#39;s Blog</title>
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdfcf9">
 
-  <!-- mobile responsive meta -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description"
-    content="Mermaid是一種基於Markdown的圖表語法工具，它使得開發者可以通過簡單的文本描述來生成複雜的圖表。">
-  
-  <meta name="author" content="JJ.Chang">
-  
+<meta name="generator" content="Hugo 0.117.0">
 
-  
-  <meta name="theme-name" content="liva-hugo" />
 
-  <meta name="generator" content="Hugo 0.117.0">
+<title>利用 ChatGPT 生成 Mermaid 圖表語法並在 Notion 中使用｜JJ’s Blog</title>
+<link rel="canonical" href="https://yucheng2007.github.io/blog/t005_%E5%88%A9%E7%94%A8chatgpt%E7%94%9F%E6%88%90mermaid%E5%9C%96%E8%A1%A8%E8%AA%9E%E6%B3%95%E4%B8%A6%E5%9C%A8notion%E4%B8%AD%E4%BD%BF%E7%94%A8/">
+<meta name="description" content="Mermaid是一種基於Markdown的圖表語法工具，它使得開發者可以通過簡單的文本描述來生成複雜的圖表。">
+<meta property="og:site_name" content="JJ’s Blog"><meta property="og:title" content="利用 ChatGPT 生成 Mermaid 圖表語法並在 Notion 中使用">
+<meta property="og:description" content="Mermaid是一種基於Markdown的圖表語法工具，它使得開發者可以通過簡單的文本描述來生成複雜的圖表。"><meta property="og:url" content="https://yucheng2007.github.io/blog/t005_%E5%88%A9%E7%94%A8chatgpt%E7%94%9F%E6%88%90mermaid%E5%9C%96%E8%A1%A8%E8%AA%9E%E6%B3%95%E4%B8%A6%E5%9C%A8notion%E4%B8%AD%E4%BD%BF%E7%94%A8/">
+<meta property="og:image" content="https://yucheng2007.github.io/jj/images/pages/316.webp">
+<meta property="og:type" content="article">
+<link rel="alternate" type="application/rss+xml" title="JJ’s Blog" href="/index.xml">
+<link rel="icon" href="/jj/mark.svg"><link rel="stylesheet" href="/jj/style.css">
+<link rel="stylesheet" href="/jj/code.min.e4f92ed8fe4e6c2912600908f257b86b4f6da2d60615272329f759be3b088a20.css">
+<script defer src="/jj/code.d9457367e54e290b783c3f161f2611cda7f2524fb83035d0e0db26f88e81a676.js"></script>
+<script defer src="/jj/site.js"></script>
+<script defer src="/jj/ga.js"></script>
+</head>
+<body data-section="blog" data-kind="page">
+<a class="skip" href="#main">直接看內容</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" lang="en" href="/" aria-label="JJ’s Blog 首頁"><img src="/jj/mark.svg" width="43" height="40" alt="">JJ’s Blog</a>
+<nav aria-label="主選單">
+<a href="/">首頁</a>
+<a href="/books/">閱讀書櫃</a>
+<a href="/blog/" aria-current="page">全部文章</a>
+<a href="/about/">關於 JJ</a>
+</nav>
+<div class="quick"><a class="searchBtn" href="/search/" data-search aria-label="搜尋文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.3 5.3"/>
 
-  <!-- plugins -->
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/bootstrap/bootstrap.min.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/slick/slick.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/themify-icons/themify-icons.css ">
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/plugins/venobox/venobox.css ">
-  
+</svg>
+<span>搜尋文章</span><kbd>/</kbd></a><a class="iconbtn" href="/saved/" aria-label="我的收藏"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-  <!-- Main Stylesheet -->
-  
-  <link rel="stylesheet" href="https://yucheng2007.github.io/scss/style.min.css" media="screen">
+</svg>
+<i hidden></i></a></div>
+</div><div id="progress"></div></header>
 
-  <!--Favicon-->
-  <link rel="shortcut icon" href="https://yucheng2007.github.io/images/favicon.png " type="image/x-icon">
-  <link rel="icon" href="https://yucheng2007.github.io/images/favicon.png " type="image/x-icon">
+<main id="main">
 
-  
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-49V7315XN5"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+<div class="wrap story"><article><div class="bread"><a data-return href="/blog/">返回文章列表</a><span> / </span><a class="category" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a></div>
+<h1>利用 ChatGPT 生成 Mermaid 圖表語法並在 Notion 中使用</h1>
+<div class="storyMeta"><div class="byline"><time datetime="2024-06-16">2024.06.16</time><span>4 分鐘</span>
+</div><div class="storyTools"><button data-font="-1" aria-label="縮小文字">A−</button><button data-font="1" aria-label="放大文字">A+</button><button class="save iconbtn" type="button" data-save="/blog/t005_%E5%88%A9%E7%94%A8chatgpt%E7%94%9F%E6%88%90mermaid%E5%9C%96%E8%A1%A8%E8%AA%9E%E6%B3%95%E4%B8%A6%E5%9C%A8notion%E4%B8%AD%E4%BD%BF%E7%94%A8/" aria-pressed="false" aria-label="收藏 利用 ChatGPT 生成 Mermaid 圖表語法並在 Notion 中使用" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-    gtag('config', 'G-49V7315XN5');
-  </script>
-</head><body>
-<!-- preloader start -->
-<div class="preloader">
-  
-</div>
-<!-- preloader end -->
-<!-- navigation -->
-<header class="navigation">
-  <div class="container">
-    
-    <nav class="navbar navbar-expand-lg navbar-white bg-transparent border-bottom pl-0">
-      <a class="navbar-brand" href="https://yucheng2007.github.io">
-        <span class="text-body">JJ's Blog</span>
-      </a>
+</svg>
+</button>
+<button data-copy aria-label="複製文章網址"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
 
-      <button class="navbar-toggler border-0" type="button" data-toggle="collapse" data-target="#navigation">
-        <i class="ti-menu"></i>
-      </button>
+</svg>
+</button></div></div>
+<p class="intro">Mermaid是一種基於Markdown的圖表語法工具，它使得開發者可以通過簡單的文本描述來生成複雜的圖表。</p>
+<details class="mobileToc" hidden><summary>本文目錄</summary><nav></nav></details>
+<button class="mainPhoto" data-picture aria-label="放大文章封面"><img src="/jj/images/pages/316.webp" alt="利用 ChatGPT 生成 Mermaid 圖表語法並在 Notion 中使用"><i><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.6" cy="10.6" r="7.2"/><path d="m16 16 5.3 5.3"/>
 
-      <div class="collapse navbar-collapse text-center" id="navigation">
-        
-        <div style="flex: 1;"></div>
-
-        <ul class="navbar-nav">
-           
-          
-          <li class="nav-item"> 
-            <a class="nav-link" href="https://yucheng2007.github.io/blog/">Blog</a>
-          </li>
-          
-           
-          
-          <li class="nav-item"> 
-            <a class="nav-link" href="https://yucheng2007.github.io/about/">About</a>
-          </li>
-          
-          
-        </ul>
-
-        
-        <!-- search -->
-        <div class="search pl-lg-4">
-          <button id="searchOpen" class="search-btn"><i class="ti-search"></i></button>
-          <div class="search-wrapper">
-            <form action="https://yucheng2007.github.io//search" class="h-100">
-              <input class="search-box px-4" id="search-query" name="s" type="search" placeholder="Type & Hit Enter...">
-            </form>
-            <button id="searchClose" class="search-close"><i class="ti-close text-dark"></i></button>
-          </div>
-        </div>
-        
-
-        
-      </div>
-    </nav>
-  </div>
-</header>
-<!-- /navigation -->
-
-<section class="section-sm">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-10 mx-auto">
-        <h2>利用 ChatGPT 生成 Mermaid 圖表語法並在 Notion 中使用</h2>
-        <div class="mb-3 post-meta">
-          <span>By JJ.Chang</span>
-          
-          <span class="border-bottom border-primary px-2 mx-1"></span>
-          <span>2024-06-16</span>
-          
-          <span class="border-bottom border-primary px-2 mx-1"></span>
-          
-          <a href="/categories/%e8%bb%9f%e9%ab%94%e9%96%8b%e7%99%bc%e7%ad%86%e8%a8%98" class="text-primary">軟體開發筆記</a>
-          
-        </div>
-        
-        <img src="https://yucheng2007.github.io/images/post/tech/tech_005_07.png" class="img-fluid w-100 mb-4" alt="利用 ChatGPT 生成 Mermaid 圖表語法並在 Notion 中使用">
-        
-        <hr class="my-4" style="border-color: lightgray; border-width: 2px; border-style: solid; font-weight: bold;">
-        <div class="content mb-5">
-          <h6 id="利用chatgpt生成mermaid圖表語法並在notion中使用">利用ChatGPT生成Mermaid圖表語法並在Notion中使用</h6>
+</svg>
+</i></button>
+<section class="prose"><h6 id="利用chatgpt生成mermaid圖表語法並在notion中使用">利用ChatGPT生成Mermaid圖表語法並在Notion中使用</h6>
 <p>先前我個人都是利用一些網路上免費的資源，如<a href="https://app.diagrams.net/">Draw.io</a>（<a href="https://medium.com/jimmy-wang/%E6%B5%81%E7%A8%8B%E5%9C%96%E6%9C%80%E4%BD%B3%E5%B7%A5%E5%85%B7-for-free-draw-io%E6%9C%80%E4%BD%B3%E5%AF%A6%E4%BD%9C%E7%9A%84%EF%BC%95%E5%80%8B%E5%B0%8F%E6%8A%80%E5%B7%A7-82955e410e47">教學</a>）或是<a href="https://www.yworks.com/products/yed">yEd</a>（<a href="https://htlin222.medium.com/yed%E4%BB%8B%E7%B4%B9-%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B-7cbd35b0bb0f">教學</a>）繪製流程圖，另外，也有一款是透過<strong>寫程式</strong>的方式畫流程圖，對於規劃程式交握程序時，覺得相當便利的<a href="https://www.websequencediagrams.com/#">WebSequenceDiagrams</a>，這幾套免費的線上軟體，基本上已經可以滿足多數軟體工程師工作上的需求。</p>
 <p>而這次要介紹的Mermaid，我自己會知道也是一次無意間要畫流程圖，想說既然都有使用Notion的習慣，那當然會希望能夠找到一套結合Notion，又能滿足<strong>用程式撰寫流程圖</strong>需求的工具。</p>
-<p><img src="/images/post/tech/tech_005_01.png" alt="tech_005_01"></p>
-<p><img src="/images/post/tech/tech_005_02.png" alt="tech_005_02"></p>
-<p><img src="/images/post/tech/tech_005_03.png" alt="tech_005_03"></p>
+<p><img src="/jj/images/pages/312.webp" alt="tech_005_01">
+</p>
+<p><img src="/jj/images/pages/313.webp" alt="tech_005_02">
+</p>
+<p><img src="/jj/images/pages/314.webp" alt="tech_005_03">
+</p>
 <h4 id="1-mermaid簡介與優勢">1. Mermaid簡介與優勢</h4>
 <p>Mermaid是一種基於Markdown的圖表語法工具，它使得開發者可以通過簡單的文本描述來生成複雜的圖表。這對於需要快速製作流程圖、甘特圖、序列圖等圖表的軟體工程師來說尤其實用。</p>
 <p>使用Mermaid的優勢在於它的易用性和靈活性：<strong>不需要複雜的圖形設計工具，只需幾行代碼即可生成清晰、專業的圖表</strong>。此外，Mermaid與多種編輯器和平台兼容，如Notion、GitHub、VSCode等，這使得它在協作環境中非常便捷。</p>
-<p><img src="/images/post/tech/tech_005_04.png" alt="tech_005_04"></p>
+<p><img src="/jj/images/pages/315.webp" alt="tech_005_04">
+</p>
 <p>當然，個人覺得Mermaid最好用的地方在於它的線上資源相當豐富，官方網站的資料已經可以解決多數人80%的應用需求，像是Flowcharts、Sequence diagrams、Class diagrams甚至是Gantt diagrams他都有支援，是不是相當有趣。</p>
 <p>這裡也建議第一次用的初學者，可以先大該view一下官網的documents，先知道Mermaid支援那些diagram，有一些簡單的syntax基礎概念就可以了。因為後面的進階工作就交給ChatGPT 就可以了 XD</p>
-<p><img src="/images/post/tech/tech_005_07.png" alt="tech_005_07"></p>
+<p><img src="/jj/images/pages/316.webp" alt="tech_005_07">
+</p>
 <h4 id="2-chatgpt與mermaid的結合應用">2. ChatGPT與Mermaid的結合應用</h4>
 <p>ChatGPT相信大家現在對它應該都不陌生了，它是一個強大的自然語言處理模型，能夠理解並生成人類語言。利用ChatGPT，我們可以將文字描述轉換為Mermaid語法，極大地簡化了圖表創建過程。</p>
 <p>例如，你可以向ChatGPT描述一個簡單的流程：「一個用戶註冊流程，包含輸入用戶名、驗證電子郵件、創建密碼」——然後ChatGPT會生成對應的Mermaid語法：</p>
-<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">graph TD;
-    A[輸入用戶名] --&gt; B[驗證電子郵件] --&gt; C[創建密碼]
-</code></pre><p>這樣，開發者只需關注問題邏輯的描述，而不需要深入學習Mermaid語法，大大提高了工作效率。</p>
+<figure class="codeFrame">
+  <figcaption>
+    <span class="codeLang" data-label="Mermaid">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></svg>
+    </span>
+    <div class="codeTools" hidden>
+      <button type="button" data-appearance aria-label="切換到淺色程式碼" title="切換到淺色程式碼">
+        <svg class="codeSun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <svg class="codeMoon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+      </button>
+      <button type="button" data-wrap aria-pressed="false" aria-label="自動換行" title="自動換行">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 11h14a3.5 3.5 0 0 1 0 7h-5m3-3-3 3 3 3M3 18h4"/></svg>
+      </button>
+      <button type="button" data-source-copy aria-label="複製Mermaid程式碼" title="複製程式碼">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2"/>
+
+</svg>
+<span aria-live="polite"></span>
+      </button>
+    </div>
+  </figcaption><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">graph TD;
+</span></span><span class="line"><span class="ln">2</span><span class="cl">    A[輸入用戶名] --&gt; B[驗證電子郵件] --&gt; C[創建密碼]</span></span></code></pre></div></figure><p>這樣，開發者只需關注問題邏輯的描述，而不需要深入學習Mermaid語法，大大提高了工作效率。</p>
 <h4 id="3-在notion中使用mermaid圖表">3. 在Notion中使用Mermaid圖表</h4>
 <p>Notion大家應該都不陌生，它是一個強大的筆記和項目管理工具，支持多種內容格式。Notion支援將Mermaid圖表嵌入，可以使你的筆記更加直觀和可視化。以下快速介紹在Notion中嵌入Code的具體步驟：</p>
 <ol>
@@ -150,111 +116,77 @@
 <li><strong>選擇Mermaid語法</strong>：在代碼塊中選擇Mermaid作為語法類型。</li>
 <li><strong>粘貼Mermaid代碼</strong>：將由ChatGPT生成的Mermaid語法粘貼到代碼塊中，Notion將自動渲染為對應的圖表。</li>
 </ol>
-<p><img src="/images/post/tech/tech_005_06.png" alt="tech_005_06"></p>
+<p><img src="/jj/images/pages/317.webp" alt="tech_005_06">
+</p>
 <p>像上面這樣就可以輕鬆地在Notion中添加流程圖、甘特圖等，並且可以隨時編輯和更新，保持內容的動態和一致（Notion教學只是帶過，網路上有相當多的教學資源可以查詢）。</p>
 <h4 id="4-結論--新手建議">4. 結論 &amp; 新手建議</h4>
 <p>利用ChatGPT生成Mermaid圖表語法並在Notion中使用，對於希望提高工作效率和協作效率的軟體工程師來說，是一個極佳的工具組合。</p>
 <p>對於新手，我建議先熟悉基本的Mermaid語法，理解其生成圖表的基本邏輯。你可以參考Mermaid官方網站上的範例和語法說明，快速掌握基礎知識。然後，嘗試用ChatGPT來生成一些簡單的圖表語法，逐步加深對這種結合應用的理解和掌握。</p>
 <p>最後，不得不提一下，拜ChatGPT的問世，大大縮短了工程師<strong>學習任何語法的時間</strong>，更進階的說，只要你的prompt下的好，你會發現不僅提高了工作效率，還可以輕鬆地把複雜的圖表生成過程變得簡單且有趣。</p>
-<p>對如何下正確的prompt有興趣的人，建議可以去參考這篇課程《<a href="https://yucheng2007.github.io/blog/course_007/">瞭解原理 + 優質詠唱 = AI 時代人人必學的 ChatGPT 駕馭術</a>》，這堂課從認識AI到如何用正確的方式跟AI溝通，對於初學者來說是相當的淺顯易懂。</p>
-
-        </div>
-
-        
-        <div id="disqus_thread"></div>
-<script type="application/javascript">
-    window.disqus_config = function () {
-    
-    
-    
-    };
-    (function() {
-        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
-            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
-            return;
-        }
-        var d = document, s = d.createElement('script'); s.async = true;
-        s.src = '//' + "https-yucheng2007-github-io" + '.disqus.com/embed.js';
-        s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
-      </div>
-    </div>
-  </div>
+<p>對如何下正確的prompt有興趣的人，建議可以去參考這篇課程《<a href="/blog/c007_ai%E6%99%82%E4%BB%A3%E4%BA%BA%E4%BA%BA%E5%BF%85%E5%AD%B8%E7%9A%84chatgpt%E9%A7%95%E9%A6%AD%E8%A1%93/">瞭解原理 + 優質詠唱 = AI 時代人人必學的 ChatGPT 駕馭術</a>》，這堂課從認識AI到如何用正確的方式跟AI溝通，對於初學者來說是相當的淺顯易懂。</p>
 </section>
+<aside id="legacy-comments" style="margin-block:2rem"><button class="jr-btn" type="button" id="jj-old-comments" aria-controls="disqus_thread">查看舊版留言（Disqus）</button><div id="disqus_thread"></div></aside><script defer src="/jj/disqus.js"></script><div class="storyFoot"><a href="/blog/" data-return>返回列表</a><a href="#main">回到文章開頭 ↑</a></div>
 
->
-
-<script>
-  var indexURL = "https://yucheng2007.github.io/index.json"
-</script>
-
-<!-- JS Plugins -->
-
-<script src="https://yucheng2007.github.io/plugins/jQuery/jquery.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/bootstrap/bootstrap.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/slick/slick.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/venobox/venobox.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/fuse.min.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/mark.js"></script>
-
-<script src="https://yucheng2007.github.io/plugins/search/search.js"></script>
-
-<!-- Main Script -->
-
-<script src="https://yucheng2007.github.io/js/script.min.js"></script>
-
-
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.2.1/js.cookie.min.js"></script>
-<div id="js-cookie-box" class="cookie-box cookie-box-hide">
-  This site uses cookies. By continuing to use this website, you agree to their use. <span id="js-cookie-button"
-    class="btn btn-sm btn-primary ml-2">I Accept</span>
+<section class="related"><h2>延伸閱讀</h2>
+<article class="item" data-path="/blog/t010_21_lessons_from_14_years_at_google/" data-year="2026" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/blog/t010_21_lessons_from_14_years_at_google/" tabindex="-1" aria-label="Google 資深工程師的 21 條守則：寫程式之外的修煉">
+  <img src="/jj/images/covers/25.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2026-01-07">2026.01.07</time><span>7 分鐘</span>
 </div>
-<script>
-  (function ($) {
-    const cookieBox = document.getElementById('js-cookie-box');
-    const cookieButton = document.getElementById('js-cookie-button');
-    if (!Cookies.get('cookie-box')) {
-      cookieBox.classList.remove('cookie-box-hide');
-      cookieButton.onclick = function () {
-        Cookies.set('cookie-box', true, {
-          expires:  2 
-    });
-    cookieBox.classList.add('cookie-box-hide');
-  };
-		}
-	}) (jQuery);
-</script>
+  <h3><a href="/blog/t010_21_lessons_from_14_years_at_google/" title="Google 資深工程師的 21 條守則：寫程式之外的修煉">Google 資深工程師的 21 條守則：寫程式之外的修煉</a></h3><p>當你專注於可控之事，並清楚知道自己正在用時間交換什麼，每一個選擇就不再是被動，而是刻意的人生決定。</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/t010_21_lessons_from_14_years_at_google/" aria-pressed="false" aria-label="收藏 Google 資深工程師的 21 條守則：寫程式之外的修煉" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
+</svg>
+</button>
 
-<style>
-  .cookie-box {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    text-align: center;
-    z-index: 9999;
-    padding: 1rem 2rem;
-    background: rgb(71, 71, 71);
-    transition: all .75s cubic-bezier(.19, 1, .22, 1);
-    color: #fdfdfd;
-  }
+</article>
 
-  .cookie-box-hide {
-    display: none;
-  }
-</style>
-</body>
+<article class="item" data-path="/blog/t009_gemini_certification_for_educators/" data-year="2025" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/blog/t009_gemini_certification_for_educators/" tabindex="-1" aria-label="Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得">
+  <img src="/jj/images/covers/36.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2025-09-15">2025.09.15</time><span>5 分鐘</span>
+</div>
+  <h3><a href="/blog/t009_gemini_certification_for_educators/" title="Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得">Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得</a></h3><p>AI 的價值，不在於取代老師，而在於賦予老師更強大的力量。</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/t009_gemini_certification_for_educators/" aria-pressed="false" aria-label="收藏 Google Gemini 認證教師證書 (Gemini Certification for Educators) 考照心得" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
 
-</html>
+</svg>
+</button>
+
+</article>
+
+<article class="item" data-path="/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" data-year="2025" data-tags="" data-category="軟體開發筆記">
+  <a class="thumb" href="/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" tabindex="-1" aria-label="Git 版本控管工具：SourceTree 介紹">
+  <img src="/jj/images/covers/53.webp" loading="lazy" alt="">
+  </a>
+  <div class="excerpt"><div class="tiny"><a class="category" href="/categories/%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E7%AD%86%E8%A8%98/">軟體開發筆記</a><time datetime="2025-04-02">2025.04.02</time><span>7 分鐘</span>
+</div>
+  <h3><a href="/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" title="Git 版本控管工具：SourceTree 介紹">Git 版本控管工具：SourceTree 介紹</a></h3><p>從 SVN 到 TortoiseGit，再到 SourceTree，真正的轉變不是工具，而是開發思維的進化。</p></div>
+  <button class="save iconbtn" type="button" data-save="/blog/t008_git%E7%89%88%E6%9C%AC%E6%8E%A7%E7%AE%A1%E5%B7%A5%E5%85%B7sourcetree%E4%BB%8B%E7%B4%B9/" aria-pressed="false" aria-label="收藏 Git 版本控管工具：SourceTree 介紹" title="收藏文章"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.7L5 21V4a1 1 0 0 1 1-1Z"/>
+
+</svg>
+</button>
+
+</article>
+</section>
+</article><aside class="toc"><h2>本文目錄</h2><nav aria-label="本文目錄"></nav><a class="tocEnd" href="/books/">閱讀書櫃 ›</a></aside></div>
+</main>
+<footer><div class="wrap foot"><a class="brand" lang="en" href="/"><img src="/jj/mark.svg" width="40" height="40" alt="">JJ’s Blog</a><span>閱讀、技術與生活筆記</span><nav><a href="/about/">關於 JJ</a><a href="/contact/">聯絡 JJ</a><a href="/index.xml">RSS</a></nav></div></footer>
+<dialog id="finder" aria-label="搜尋文章"><form id="search-form" action="/search/"><label for="find">搜尋文章</label><button type="button" data-close aria-label="關閉搜尋"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button><input id="find" name="q" type="search" placeholder="輸入書名、主題或內文" autocomplete="off" maxlength="120"></form><div id="hits" aria-live="polite"></div></dialog>
+<dialog id="zoom" aria-label="放大圖片"><div class="zoomBar"><button data-size>放大圖片</button><button data-close aria-label="關閉圖片"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 5 14 14M19 5 5 19"/>
+</svg>
+</button></div><div class="canvas"></div></dialog>
+<div id="live" role="status" aria-live="polite"></div><button id="up" class="iconbtn" aria-label="回到頂端" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 14 7-7 7 7"/>
+
+</svg>
+</button>
+</body></html>

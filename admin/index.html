@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self' https://jfenrkhchpqhqigxozez.supabase.co; img-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-3EmHVej/eiGkNddlsoSIl1e7mXZbCdRwa1lfS9h3CiQ='">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f9f5">
+<title>留言管理｜JJ’s Blog</title>
+<link rel="icon" href="../jj/mark.svg">
+<style>
+:root{--ink:#182f28;--pine:#205741;--muted:#586c65;--soft:#eaf2ec;--line:#dae3db;--red:#963e2c;--page:#f6f8f4;font:16px/1.65 system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--page)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{min-height:100svh}button,input,select,textarea{font:inherit;color:inherit;min-width:0}button,a{touch-action:manipulation}button,a,select{cursor:pointer}a{text-decoration:none;color:var(--pine)}a:hover{text-decoration:underline}button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:none;border:0;padding:8px 13px;font-weight:550;border-radius:9px;color:var(--pine);min-height:42px;font-size:.94rem}button:hover{background:var(--soft)}:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b5802e;outline-offset:3px}input,select,textarea{border:1px solid #bdcfc3;background:white;border-radius:9px;padding:11px 14px;width:100%;min-height:46px}select{text-overflow:ellipsis;padding-right:24px}input::placeholder,textarea::placeholder{color:#6b7c75}textarea{resize:vertical;display:block;min-height:125px}svg{vertical-align:middle}svg.ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;flex:none}
+[hidden]{display:none!important}.shell{width:min(1080px,92%);margin:auto}.mast{background:#fffefa;border-bottom:1px solid var(--line)}.mast .shell,.links,.row,.brand,.tools,.actions,.controls,.byline,.line,.footer{display:flex;align-items:center;gap:12px}.mast .shell,.row,.line,.footer{justify-content:space-between}.mast .shell{min-height:76px}.brand{font:700 1.65rem Georgia,serif;letter-spacing:-.7px;gap:8px;color:#204f40}.brand img{width:41px}.brand:hover{text-decoration:none}.links{font-size:.94rem}.links a{display:flex;align-items:center;gap:7px}.links button{margin-left:8px}.muted,time,small{font-size:.9rem;color:var(--muted)}
+#gate{display:grid;place-items:center;min-height:calc(100svh - 84px);padding:54px 0 10vh}.login{width:min(865px,100%);border-radius:22px;background:white;display:grid;grid-template-columns:.91fr 1.09fr;box-shadow:0 15px 55px #1435230b;overflow:hidden;border:1px solid #dae3dd}
+.art{background:linear-gradient(155deg,#174435,#225946);color:white;padding:48px 40px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.art h1{font-size:2.15rem;letter-spacing:2px;line-height:1.4;margin:6px 0 12px}.art p{color:#d5e6db;font-size:1rem;line-height:1.85}.art .drawing{display:block;width:100%;max-width:305px;margin:25px auto 0}.login form{padding:54px 50px;align-self:center}.lock{display:grid;place-items:center;border-radius:50%;height:42px;width:42px;color:var(--pine);background:var(--soft);margin-bottom:14px}h2{font-size:1.55rem;letter-spacing:.02em}#signin p{margin:9px 0 24px}#signin label{display:block;font-size:.94rem;font-weight:600;margin:0 0 7px}#signin input{height:51px}#signin button{margin:17px 0 0;width:100%;min-height:49px;font-size:1rem}#signin #loginNote{white-space:pre-line;font-size:.95rem;margin:16px 0 0;color:var(--pine);overflow-wrap:anywhere}#loginNote:empty{display:none}.error{color:var(--red)!important}.mainBtn{background:var(--pine);color:white;padding-inline:19px}.mainBtn:hover{background:#143f31}.secondary{border:1px solid #bbcec2;background:white}.danger{color:var(--red)}.danger:hover{background:#fcf0eb}
+#desk{padding:40px 0 60px}#desk h1{font-size:clamp(1.7rem,4vw,2.1rem);letter-spacing:.04em;margin-bottom:3px}.row,.tools,.byline,.line,.actions,.controls,.footer{flex-wrap:wrap}.row{margin-bottom:26px}.tools{gap:8px}.tabs{display:flex;gap:clamp(12px,3.8vw,42px);overflow:auto;border-bottom:1px solid #d0ddd5}.tabs button{flex:none;font-size:1rem;border:0;border-radius:0;border-bottom:3px solid transparent;white-space:nowrap;padding:12px 3px;color:var(--muted);display:flex;gap:8px}.tabs button[aria-pressed=true]{border-color:var(--pine);color:var(--pine);font-weight:700}.tabs span{background:#e7ede7;min-width:24px;padding:1px 7px;font-size:.8rem;line-height:1.6;border-radius:14px;font-variant-numeric:tabular-nums}.tabs button[aria-pressed=true] span{background:var(--pine);color:white}.tabs button[data-mode=unread].fresh span{background:#f8e5b9;color:#70460a}
+.controls{display:grid;grid-template-columns:minmax(230px,1.8fr) minmax(145px,1fr) 130px;margin:24px auto 18px}.search{display:flex;align-items:center;position:relative}.search svg{position:absolute;margin-left:14px;color:var(--muted)}.search input{padding-left:43px}.controls>*{min-width:0}.controls select,.search input{height:47px}.review{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.review span{font-size:.91rem;color:var(--muted)}#notice{background:var(--soft);border:1px solid #d1e0d4;border-radius:9px;color:var(--pine);padding:12px 16px;margin:0 0 14px;white-space:pre-line}#notice.error{background:#fff4ee;border-color:#edd5ca}#notice:empty{display:none}
+article,.empty{border:1px solid var(--line);border-radius:15px;background:white;margin:12px 0;padding:22px 25px;overflow-wrap:anywhere}article.new{border-left:4px solid #32735a;padding-left:22px}article.dim{background:#f1f4f0}.byline{gap:9px}.byline strong{font-size:1.03rem;max-width:100%;unicode-bidi:isolate}.avatar{width:35px;height:35px;display:grid;place-items:center;background:#e2eee6;color:#26533f;font-weight:650;border-radius:50%;flex:none}.pill{background:var(--soft);color:var(--pine);font-weight:600;font-size:.8rem;padding:3px 10px;border-radius:16px}.dim .pill{background:#e1e5df;color:#58635b}.new .pill{background:#fcf0cf;color:#774d11}.articleLink{display:inline-flex;gap:7px;align-items:baseline;color:#3d6756;font-size:.94rem;margin:12px 0 0;max-width:100%}.articleLink svg{width:15px;height:15px;align-self:flex-start;margin-top:5px}.copy{margin:10px 0 16px;white-space:pre-wrap;line-height:1.8;unicode-bidi:plaintext}.answer{padding:14px 18px;border-left:3px solid #75a48e;border-radius:0 10px 10px 0;background:#f1f6f0;margin-bottom:16px}.answer strong{color:#235841}.answer p{margin:5px 0}.actions{border-top:1px solid #e8ede8;padding-top:11px;gap:5px}.actions button:first-child{margin-right:auto}.actions button:last-child{margin-left:5px}.compose{margin-top:14px;background:#f6f8f5;border-radius:12px;padding:16px}.compose textarea{margin:8px 0 12px}.compose .actions{border:none;padding:0;justify-content:flex-end}.compose small{margin-right:auto}.empty{text-align:center;padding:55px 20px 64px}.empty svg{width:48px;height:48px;color:#4a775f;stroke-width:1.2;margin-bottom:14px}.empty h2{font-size:1.25rem;margin-bottom:8px}.empty p{color:var(--muted)}.empty button{margin-top:16px}.footer{margin-top:24px}.footer button{border:1px solid var(--line);background:white}#sync{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.controls{grid-template-columns:minmax(0,1fr) 123px}.search{grid-column:1/-1}.login{grid-template-columns:1fr;max-width:460px}.art{position:relative;padding:29px 26px;display:block}.art h1{font-size:1.65rem;margin:0 0 7px}.art p{font-size:.9rem;max-width:71%}.art .drawing{position:absolute;right:-18px;bottom:-5px;width:36%;margin:0}.login form{padding:28px 26px 36px}.lock{display:none}#gate{min-height:0;padding:7vh 0}.mast .shell{min-height:64px}.brand{font-size:1.3rem;gap:4px}.brand img{width:33px}.links{gap:4px;font-size:.9rem}.links button{margin-left:0;padding:6px}.links a svg{display:none}#desk{padding:24px 0}.row{margin-bottom:12px}.tools button{font-size:.9rem;padding:7px 10px}.tabs{gap:4px;justify-content:space-between}.tabs button{flex:1 0 auto;flex-direction:column;font-size:.95rem;padding:9px 0;gap:4px}.controls{margin:17px 0 10px;gap:8px}article,.empty{padding:18px 15px}article.new{padding-left:12px}.actions{gap:3px}.actions button{padding:7px;font-size:.88rem}.actions button:last-child{margin:0}.actions button svg{display:none}.answer,.compose{padding:12px}.empty{padding:44px 14px}.byline{gap:7px}.line time{font-size:.84rem}.review{flex-wrap:wrap;gap:4px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="shell">
+<a class="brand" href="../"><img src="../jj/mark.svg" alt="">JJ’s Blog</a>
+<nav class="links"><a href="../" target="_blank" rel="noopener">前往部落格 <span data-icon="external"></span></a><button id="logout" hidden>登出</button></nav>
+</div></header>
+<main class="shell">
+<section id="gate">
+<div class="login">
+<div class="art"><div><h1>留言收件匣</h1><p>在這裡查看每篇文章的留言，<br>回覆讀者，管理公開內容。</p></div>
+<svg class="drawing" viewBox="0 0 320 214" fill="none" aria-hidden="true">
+<circle cx="155" cy="120" r="94" fill="#2b664e"/><circle cx="155" cy="120" r="110" stroke="#41745c" stroke-dasharray="2 7"/>
+<path d="M74 100 158 34 246 100v77H74Z" fill="#cfa266" stroke="#f3cf90" stroke-width="2"/>
+<g transform="rotate(-7 157 110)"><rect x="97" y="41" width="126" height="122" rx="6" fill="#fffdf2"/>
+<path d="M117 69h53m-53 16h81m-81 15h71" stroke="#8ca998" stroke-width="5" stroke-linecap="round"/><path d="M117 115h36" stroke="#afc1ae" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M73 96 160 148 247 96v78a9 9 0 0 1-9 9H82a9 9 0 0 1-9-9Z" fill="#f1cf92"/><path d="m74 178 78-51q8-5 16 0l78 51q-2 6-11 6H84q-8 0-10-6Z" fill="#ffe6b0"/>
+<path d="M63 164Q31 145 35 106m23 52q-24 3-31-14 17-2 31 14Zm-11-13q-4-24 10-29 5 14-10 29Zm211 22q24-13 29-46m-17 36q4-20-7-26-5 14 7 26Zm6-9q5-15 24-15-7 13-24 15Z" stroke="#a2c4a3" stroke-width="2.6" fill="#a2c4a3"/>
+<circle cx="48" cy="72" r="4" fill="#edbd76"/><circle cx="266" cy="90" r="3" fill="#edbd76"/>
+<path d="M203 55a29 29 0 1 1 50 20q-11 13-30 7l-18 5 6-14a29 29 0 0 1-8-18Z" fill="#b3d4b6" stroke="#21553f" stroke-width="4"/><path d="M220 54h23m-23 10h15" stroke="#286347" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+<form id="signin"><div class="lock" data-icon="lock"></div><h2>站長登入</h2>
+<p class="muted">輸入站長信箱，再點選信中的一次性連結登入。只有經過驗證的站長能管理留言。</p>
+<label for="mail">電子信箱</label><input id="mail" type="email" placeholder="請輸入站長信箱" required maxlength="254" autocomplete="email">
+<button class="mainBtn" id="sendLink" type="submit"><span data-icon="mail"></span>寄送登入連結</button><p id="loginNote" role="status"></p>
+</form></div></section>
+<section id="desk" hidden><div class="row"><div><h1>留言收件匣</h1><p class="muted" id="overview"></p></div><div class="tools">
+<button id="alerts" class="secondary" hidden></button><button id="refresh" class="secondary"><span data-icon="refresh"></span>重新整理</button></div></div>
+<nav class="tabs" id="tabs" aria-label="留言狀態"></nav>
+<div class="controls"><label class="search"><span data-icon="search"></span><input type="search" id="query" maxlength="100" placeholder="搜尋文章、暱稱、留言或回覆" aria-label="搜尋留言"></label>
+<select id="article" aria-label="依文章篩選"><option value="">全部文章</option></select>
+<select id="order" aria-label="排序方式"><option value="newest">最新優先</option><option value="oldest">最早優先</option></select></div>
+<div class="review"><span id="found"></span><span id="sync"></span></div>
+<div id="notice" role="status"></div><div id="messages"></div>
+<div id="pager" class="footer" hidden><button id="prev">上一頁</button><span id="page" class="muted"></span><button id="next">下一頁</button></div></section>
+<noscript>請啟用 JavaScript 後再登入。</noscript>
+</main>
+<script>
+'use strict';
+(()=>{
+if(window!==window.top){document.body.replaceChildren();return}
+const API='https://jfenrkhchpqhqigxozez.supabase.co', KEY='sb_publishable_htUq7DHW-obZ71DfI2PjhA_VK6TM1HZ'
+const ROOT='', BACK='https://yucheng2007.github.io'+ROOT+'/admin/'
+const $=id=>document.getElementById(id)
+if(location.origin+location.pathname.replace(/index\.html$/,'')!==BACK){
+ $('sendLink').disabled=true
+ $('mail').disabled=true
+ $('signin').onsubmit=e=>e.preventDefault()
+ $('loginNote').textContent='此副本未連線，站長登入與寄信已停用。'
+ return
+}
+const el=(tag,label='',cls='')=>{const e=document.createElement(tag);e.textContent=label;e.className=cls;return e}
+const icons={
+  external:'M14 4h6v6m0-6L10 14m0-9H4v15h15v-6',
+  lock:'M6 10H18Q20 10 20 12V19Q20 21 18 21H6Q4 21 4 19V12Q4 10 6 10M8 10V7a4 4 0 1 1 8 0v3m-4 5v2',
+  mail:'M3 5h18v14H3zM3 6l9 7 9-7',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
+  refresh:'M20 4v6h-6m6 0a8.5 8.5 0 1 0-1 7',bell:'M5 10a7 7 0 1 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7Zm5 10q2 3 4 0',
+  hide:'M3 3l18 18M10 5a13 13 0 0 1 12 7l-3 4M6 6l-4 6q6 10 15 6m-8-9a4 4 0 0 0 6 6',
+  reply:'M10 5 3 11l7 6v-4q8-1 11 5C21 11 18 8 10 8Z',read:'m4 12 5 5L20 6',
+  inbox:'M2 13 6 4h12l4 9v7H2Zm0 0h6l2 3h4l2-3h6',show:'M2 12Q12-3 22 12 12 27 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z'
+}
+function icon(name){
+ const e=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(e.namespaceURI,'path')
+ e.setAttribute('viewBox','0 0 24 24');e.setAttribute('class','ico');e.setAttribute('aria-hidden','true')
+ path.setAttribute('d',icons[name]);e.append(path);return e
+}
+document.querySelectorAll('[data-icon]').forEach(e=>e.append(icon(e.dataset.icon)))
+function btn(label,action,symbol,cls=''){
+ const b=el('button',label,cls);b.type='button';if(symbol)b.prepend(icon(symbol));b.onclick=action;return b
+}
+const warn=(id,msg,bad=false)=>{$(id).textContent=msg;$(id).classList.toggle('error',bad)}
+const note=(msg='',bad=false)=>warn('notice',msg,bad)
+const login=(msg,bad=false)=>warn('loginNote',msg,bad)
+const fmt=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+const time=date=>{const t=el('time',fmt.format(new Date(date)));t.dateTime=date;return t}
+const sessionKey='jj:v7:moderator',alertKey='jj:v7:alerts'
+const storage={read:k=>{try{return sessionStorage.getItem(k)}catch{return null}},write:(k,v)=>{try{if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch{}}}
+let auth=null,loaded=false,mode='all',page=1,busy=false,latest=null,refreshing=false,timer,seq=0,editing=null
+let alerts=storage.read(alertKey)==='yes'&&'Notification'in window&&Notification.permission==='granted'
+const titles=new Map()
+const tabs=[['all','全部'],['unread','未讀'],['pending','待回覆'],['replied','已回覆'],['hidden','已隱藏']]
+for(const [id,name] of tabs){const b=btn(name,()=>{if(busy||!leaveEditor())return;mode=id;page=1;request()});b.dataset.mode=id;b.append(el('span','0'));$('tabs').append(b)}
+function keep(x){
+ auth=x?{access_token:x.access_token,refresh_token:x.refresh_token,expires:Date.now()+1000*Number(x.expires_in||3600)}:null
+ storage.write(sessionKey,auth?JSON.stringify(auth):null)
+}
+async function post(path,body,token){
+ const headers={apikey:KEY,'Content-Type':'application/json'}
+ if(token)headers.Authorization='Bearer '+token
+ const r=await fetch(API+path,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)})
+ if(!r.ok)throw Object.assign(Error('request'),{status:r.status})
+ return r.status===204?null:r.json()
+}
+function out(message='',bad=false){
+ const token=auth?.access_token;keep(null);seq++;editing=null;loaded=false;latest=null;busy=false;refreshing=false
+ $('messages').replaceChildren();$('desk').hidden=true;$('logout').hidden=true;$('gate').hidden=false
+ document.title='留言管理｜JJ’s Blog';login(message,bad)
+ if(token)post('/auth/v1/logout?scope=local',{},token).catch(()=>{})
+}
+$('logout').onclick=()=>{if(leaveEditor())out('已登出站長後台。')}
+$('signin').onsubmit=async event=>{
+ event.preventDefault()
+ if($('sendLink').disabled||location.origin!=='https://yucheng2007.github.io')return
+ const email=$('mail').value.trim();$('sendLink').disabled=true;login('正在申請登入連結…')
+ let wait=0
+ try{
+   await post('/auth/v1/otp?redirect_to='+encodeURIComponent(BACK),{email,create_user:false})
+   wait=60;login('請到站長信箱開啟登入連結。若沒有收到，請檢查垃圾郵件，或稍後再試。')
+ }catch(e){
+   wait=e.status===429?60:0
+   login(wait?'寄信次數已達上限，請先查看上一封信或稍後再試。':'無法寄出連結，請確認站長信箱與網路連線。',true)
+ }finally{setTimeout(()=>{$('sendLink').disabled=false},wait*1000)}
+}
+async function catalog(){
+ try{
+   const response=await fetch('../index.json',{credentials:'omit',signal:AbortSignal.timeout(6000)})
+   if(!response.ok)return
+   for(const row of await response.json()){
+     if(typeof row.path==='string'&&row.path.startsWith(ROOT+'/blog/'))titles.set(decodeURIComponent(row.path.slice(ROOT.length)),row.title)
+   }
+ }catch{}
+}
+const titleFor=path=>titles.get(path)||path
+function leaveEditor(){
+ if(!editing)return true
+ if(editing.box.value!==editing.initial&&!confirm('尚有未送出的回覆，確定放棄嗎？'))return false
+ editing.section.remove();editing=null;return true
+}
+function compose(row,card){
+ if(busy||!leaveEditor())return
+ const area=el('section','','compose'),box=el('textarea'),foot=el('div','','actions'),counter=el('small')
+ box.rows=4;box.maxLength=1600;box.setAttribute('aria-label','站長回覆內容');box.placeholder='寫下你給讀者的回覆…';box.value=row.reply||''
+ const save=btn(row.reply?'儲存修改':'公開回覆',()=>{if(box.value.trim()&&confirm('以「JJ・站長」的身分公開這則回覆？'))request('reply',row,box.value.trim())},'reply','mainBtn')
+ box.oninput=()=>{counter.textContent=box.value.length+' / 1600';save.disabled=!box.value.trim()||box.value.trim()===row.reply};box.oninput()
+ foot.append(counter,btn('取消',leaveEditor),save)
+ area.append(el('strong','JJ・站長'),box,foot);card.append(area)
+ editing={initial:box.value,box,section:area};box.focus()
+}
+function cardFor(row){
+ const card=el('article','',!row.visible?'dim':row.read?'':'new'),line=el('div','','line'),who=el('div','','byline')
+ const state=!row.visible?'已隱藏':!row.read?'未讀':row.reply?'已回覆':'待回覆'
+ who.append(el('span',Array.from(row.name)[0]||'訪','avatar'),el('strong',row.name),el('span',state,'pill'))
+ line.append(who,time(row.date))
+ const link=el('a',titleFor(row.path),'articleLink')
+ link.href=ROOT+row.path.split('/').map(encodeURIComponent).join('/')+'#comments';link.target='_blank';link.rel='noopener noreferrer';link.append(icon('external'))
+ card.append(line,link,el('p',row.body,'copy'))
+ if(row.reply){
+   const answer=el('div','','answer'),head=el('div','','line')
+   head.append(el('strong','JJ・站長'),time(row.repliedAt));answer.append(head,el('p',row.reply,'copy'));card.append(answer)
+ }
+ const actions=el('div','','actions')
+ const doIt=(type,question)=>()=>{if(!busy&&leaveEditor()&&(!question||confirm(question)))request(type,row)}
+ if(row.visible)actions.append(btn(row.read?'標為未讀':'標為已讀',doIt(row.read?'unread':'read'),row.read?'mail':'read'))
+ if(row.reply)actions.append(btn('撤下回覆',doIt('withdraw','確定移除這則站長回覆？訪客的原留言會保留。'),null,'danger'))
+ if(row.visible)actions.append(btn('隱藏',doIt('hide','要隱藏這則留言和下方的站長回覆嗎？之後可在「已隱藏」恢復。'),'hide','danger'),btn(row.reply?'編輯回覆':'回覆',()=>compose(row,card),'reply','mainBtn'))
+ else actions.append(btn('恢復顯示',doIt('show','確定重新公開這則留言及原有回覆？'),'show','secondary'))
+ card.append(actions);return card
+}
+function showCounts(data){
+ const stats=data.counts
+ $('overview').textContent=stats.unread?'你有 '+stats.unread+' 則未讀留言，'+stats.pending+' 則待回覆。':'目前沒有未讀留言。'+(stats.pending?'還有 '+stats.pending+' 則待回覆。':'')
+ document.title=(stats.unread?'('+stats.unread+') ':'')+'留言管理｜JJ’s Blog'
+ for(const t of $('tabs').children){const k=t.dataset.mode;t.querySelector('span').textContent=stats[k];t.setAttribute('aria-pressed',String(k===mode));t.classList.toggle('fresh',!!stats.unread)}
+ const count=stats.latest
+ if(latest!==null&&count>latest&&stats.unread){
+   note('收到新留言，可以到「未讀」查看。')
+   if(alerts&&Notification.permission==='granted'){
+     try{const n=new Notification('JJ’s Blog 有新留言',{body:'目前有 '+stats.unread+' 則未讀留言。',tag:'jj-v7-inbox',icon:'../jj/mark.svg'});n.onclick=()=>{window.focus();n.close()}}catch{}
+   }
+ }
+ latest=Math.max(latest||0,count)
+ $('sync').textContent=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Taipei'})+' 更新 · 每分鐘自動檢查'
+}
+function paint(data){
+ const chosen=$('article').value
+ $('article').replaceChildren(new Option('全部文章',''))
+ const list=new Set([...Object.keys(data.paths),...titles.keys()])
+ if(chosen)list.add(chosen)
+ for(const key of list)$('article').append(new Option(titleFor(key)+(data.paths[key]?' ('+data.paths[key]+')':''),key))
+ $('article').value=chosen
+ const max=Math.max(1,Math.ceil(data.matches/20));page=data.page
+ $('found').textContent='共 '+data.matches+' 則留言'
+ $('pager').hidden=max<=1;$('page').textContent=page+' / '+max;$('prev').disabled=page<=1;$('next').disabled=page>=max
+ $('messages').replaceChildren(...data.rows.map(cardFor))
+ if(!data.rows.length){
+   const empty=el('section','','empty'),hasFilters=$('query').value.trim()||chosen||mode!=='all'
+   empty.append(icon('inbox'),el('h2',hasFilters?'沒有符合條件的留言':'目前還沒有留言'),el('p',hasFilters?'可以切換留言狀態或調整搜尋條件。':'讀者送出第一則留言後，就會顯示在這裡。'))
+   if(hasFilters)empty.append(btn('清除篩選',()=>{$('query').value='';$('article').value='';mode='all';page=1;request()},null,'secondary'))
+   $('messages').append(empty)
+ }
+}
+const done={reply:'站長回覆已公開。',withdraw:'已撤下站長回覆。',hide:'留言已隱藏，可在「已隱藏」恢復。',show:'已恢復公開顯示。',read:'已標為已讀。',unread:'已標為未讀。'}
+async function request(action='list',row=null,reply='',auto=false){
+ if(!auth||busy||(auto&&refreshing))return
+ const id=++seq,mutate=action!=='list',q=$('query').value.trim().toLowerCase()
+ if(mutate){busy=true;if(editing)editing.box.readOnly=true}
+ if(!auto)note()
+ const payload={action,filter:mode,query:q,path:$('article').value,page,order:$('order').value}
+ if(q)payload.title_matches=[...titles].filter(([,title])=>title.toLowerCase().includes(q)).map(([path])=>path)
+ if(row)Object.assign(payload,{id:row.id,revision:row.revision,reply})
+ try{
+   if(auth.expires<Date.now()+90000){
+     if(!refreshing)refreshing=post('/auth/v1/token?grant_type=refresh_token',{refresh_token:auth.refresh_token}).then(x=>{if(auth)keep(x)}).finally(()=>{refreshing=false})
+     await refreshing
+   }
+   if(id!==seq||!auth)return
+   const data=await post('/rest/v1/rpc/jj_v7_moderate',{p_request:payload},auth.access_token)
+   if(id!==seq)return
+   if(data?.error){
+     note(data.error==='stale'?'這則留言已異動。請複製未送出的內容，再重新整理。':'請確認回覆長度及內容。',true);return
+   }
+   if(!Array.isArray(data?.rows)||!data.counts)throw Error()
+   if(!loaded){$('gate').hidden=true;$('desk').hidden=false;$('logout').hidden=false;loaded=true}
+   if(mutate)editing=null
+   showCounts(data)
+   if(!editing&&(!auto||page===1))paint(data)
+   if(mutate)note(done[action])
+ }catch(e){
+   if(id!==seq)return
+   if([400,401,403].includes(e.status))out(e.status===403?'此帳號沒有站長權限。':'登入已失效，請重新索取登入連結。',true)
+   else if(!loaded){login('暫時無法讀取後台，請重新整理後再試。',true)}
+   else note('暫時無法確認最新狀態，請稍後重新整理。',true)
+ }finally{if(mutate){busy=false;if(editing)editing.box.readOnly=false}}
+}
+function controls(){
+ const active=alerts&&Notification.permission==='granted'
+ $('alerts').replaceChildren(icon('bell'),document.createTextNode(active?'關閉桌面通知':'開啟桌面通知'))
+ $('alerts').setAttribute('aria-pressed',String(active))
+}
+if('Notification'in window){
+ $('alerts').hidden=false;controls()
+ $('alerts').onclick=async()=>{
+   try{
+     alerts=!alerts&&await Notification.requestPermission()==='granted'
+     storage.write(alertKey,alerts?'yes':null);controls()
+     note(alerts?'這個分頁開啟時，有新留言會顯示桌面通知。':Notification.permission==='denied'?'瀏覽器已封鎖通知，仍可在這裡查看未讀數。':'桌面通知已關閉。')
+   }catch{note('這台裝置無法顯示桌面通知。',true)}
+ }
+}
+$('refresh').onclick=()=>{if(!busy&&leaveEditor())request()}
+$('query').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!busy&&leaveEditor()){page=1;request()}},300)}
+for(const k of ['article','order'])$(k).onchange=()=>{if(!busy&&leaveEditor()){page=1;request()}}
+for(const k of ['prev','next'])$(k).onclick=()=>{if(!busy&&leaveEditor()){page+=k==='prev'?-1:1;request();window.scrollTo(0,0)}}
+function poll(){if(loaded&&(!document.hidden||alerts))request('list',null,'',true)}
+setInterval(poll,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})
+window.addEventListener('pageshow',e=>{if(e.persisted)poll()})
+async function start(){
+ const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search)
+ if(location.hash||location.search)history.replaceState(null,'',location.pathname)
+ if(h.has('error')||q.has('error'))return login('登入連結已使用或過期，請重新申請。',true)
+ if(h.has('access_token')&&h.has('refresh_token'))keep(Object.fromEntries(h))
+ else try{auth=JSON.parse(storage.read(sessionKey))}catch{}
+ if(!auth?.access_token)return
+ login('正在驗證站長身分…')
+ await catalog();await request()
+}
+start()
+})()
+</script>
+</body></html>

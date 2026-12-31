@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yucheng2007.github.io/sitemap.xml

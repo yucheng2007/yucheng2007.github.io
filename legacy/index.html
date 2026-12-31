@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://yucheng2007.github.io/">
+<title>舊版網站已停止更新｜JJ’s Blog 典藏版</title>
+<style>
+:root{color-scheme:light;--page:#fdfcf9;--ink:#1b332d;--soft:#52635d;--line:#dfe4df;--accent:#205943;--button:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);font:17px/1.85 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);min-height:100svh;display:grid;align-content:center}
+main{width:min(35rem,88%);margin:0 auto;padding:2rem 0}
+header{display:flex;align-items:center;gap:.6rem;font:700 clamp(25px,6vw,34px)/1.3 Georgia,serif;padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
+header svg{width:1.4em}header span{margin-left:auto;color:var(--soft);font:500 .9rem/1.5 system-ui;letter-spacing:.15em}
+h1{font-size:clamp(1.45rem,5.6vw,2rem);line-height:1.5;margin:2.5rem 0 .9rem;text-wrap:balance}
+p{margin:.65rem 0;color:var(--soft);text-wrap:pretty}
+.actions{margin:1.8rem 0 .8rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+a,button{font:inherit;cursor:pointer}
+a{display:inline-flex;gap:1.6rem;background:var(--accent);color:var(--button);font-weight:600;text-decoration:none;border-radius:99px;padding:.65rem 1.45rem}
+button{padding:.6rem;background:none;color:var(--accent);border:0;text-decoration:underline;text-underline-offset:.3em}
+a:focus-visible,button:focus-visible{outline:3px solid #c88c35;outline-offset:4px}
+#note{font-size:.93rem}
+footer{border-top:1px solid var(--line);margin-top:2.6rem;padding-top:1rem;color:var(--soft);font-size:.88rem}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#171c19;--ink:#ecf1ea;--soft:#bdcfc6;--line:#41534a;--accent:#a1d8be;--button:#123227}header svg{background:#fffefa;border-radius:8px;padding:3px}}
+</style>
+</head>
+<body><main>
+<header><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 44"><circle cx="31" cy="8" r="6.3" fill="#d39b4d"/><path fill="#235644" d="M7 5q10 1 17 10v21Q17 27 7 26Zm38 0q-10 2-17 10v21q8-8 17-9Z"/><path stroke="#235644" stroke-width="2.6" fill="none" stroke-linejoin="round" d="M2 10v22q13 0 24 9 10-9 24-9V10"/><path stroke="#fffefa" stroke-width="1.4" fill="none" d="M11 12q6 3 10 8M11 18q6 3 10 8"/></svg> JJ’s Blog<span>典藏版</span></header>
+<h1>舊版網站已停止更新</h1>
+<p>謝謝你一路讀到這裡。</p>
+<p>過去的閱讀筆記、技術文章和生活紀錄，都可以在新版 JJ’s Blog 繼續閱讀。往後的新文章也會在那裡發表。</p>
+<div class="actions"><a href="https://yucheng2007.github.io/">前往新版網站 <span aria-hidden="true">→</span></a><button id="pause" hidden>暫停轉址</button></div>
+<p id="note">請點選上方按鈕前往新版網站。</p>
+<footer>JJ’s Blog　·　閱讀、技術與生活筆記</footer>
+</main>
+<script>
+const note=document.getElementById('note'),pause=document.getElementById('pause');
+if(location.origin==='https://yucheng2007.github.io' && /^\/legacy\/(index\.html)?$/.test(location.pathname)){
+ let left=8,paused=false;
+ function update(){
+  note.textContent=paused?'已暫停自動轉址。':left+' 秒後自動前往新版首頁。';
+  pause.textContent=paused?'繼續轉址':'暫停轉址';
+ }
+ pause.hidden=false;
+ pause.onclick=()=>{paused=!paused;update()};
+ update();
+ const timer=setInterval(()=>{
+  if(paused||document.hidden)return;
+  if(--left<=0){clearInterval(timer);location.replace('https://yucheng2007.github.io/')}
+  else update()
+ },1000)
+}else{
+ note.textContent='轉址頁預覽 · 自動轉址已關閉。按鈕連至原站網址。'
+}
+</script></body></html>
